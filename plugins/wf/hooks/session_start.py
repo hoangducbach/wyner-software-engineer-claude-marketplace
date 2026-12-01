@@ -30,6 +30,10 @@ def main():
         lines = ["## Detected stack", detect_stack.format_text(result)]
         if result["rule_files"]:
             lines.append("- Matching language rules: " + ", ".join(result["rule_files"]))
+        root = Path(event_cwd).resolve()
+        if result["languages"] and not (root / ".claude" / "rules" / "wyner").is_dir():
+            lines.append("- No .claude/rules/wyner/ in this project: before the first code change, run the "
+                         "kb:init skill (if the kb plugin is installed) so the coding rules load automatically.")
         lines.append("The project's own tooling and code style take precedence over the workflow defaults.")
         print("\n".join(lines))
     except Exception:  # noqa: BLE001 - a missing banner must never block a session

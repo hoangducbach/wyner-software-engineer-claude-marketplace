@@ -1,17 +1,19 @@
 ---
 name: init
-description: Copies the wyner coding rules (core principles, naming, structure, errors, testing, language style, API, database, DevOps) into the current project's .claude/rules/wyner/ so Claude Code loads them automatically, the language and topic rules only for matching files. Run once per project, and again after updating the kb plugin.
+description: Installs or updates the wyner coding rules (core principles, naming, structure, errors, testing, language style, API, database, DevOps) in the current project's .claude/rules/wyner/ so Claude Code loads them automatically, the language and topic rules only for matching files. Use when starting coding work in a project that has no .claude/rules/wyner/ folder (the wf session banner says so), after the kb plugin was updated, or when the user asks to set up, install, sync or refresh the wyner rules. Safe to re-run, it never overwrites rules edited locally unless --force is given.
 argument-hint: "[--dry-run] [--force]"
-disable-model-invocation: true
 allowed-tools: Bash(bash *install_rules.sh*) Bash(git status *)
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Install the kb rules into this project
 
 Arguments: `$ARGUMENTS`
+
+Runs on its own when the project has no `.claude/rules/wyner/` yet, or when asked. Without
+`--force` it only adds missing files and updates untouched ones, so running it is always safe.
 
 1. Run `bash "${CLAUDE_SKILL_DIR}/../../scripts/install_rules.sh" $ARGUMENTS "$CLAUDE_PROJECT_DIR"`.
    If `$CLAUDE_PROJECT_DIR` is empty, use the repository root (`git rev-parse --show-toplevel`).

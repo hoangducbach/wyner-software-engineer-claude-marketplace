@@ -27,7 +27,7 @@ alone; together they hand work to each other.
 | **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg:feature`, `/qg:bug`, `/qg:decide` |
 | **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
-| **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `/kb:init` copies the rules into a project | Loads by itself when relevant; `/kb:init` once per repo |
+| **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `kb:init` copies the rules into a project | Loads by itself when relevant; `kb:init` runs by itself in a repo without the rules |
 | **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
 
 Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
@@ -53,7 +53,7 @@ The plugins package the `workflow/` setup from
 Two things a plugin cannot do the way `install.sh` did, and what replaces them:
 
 - **Path-scoped rules** (`paths:` frontmatter) only load from the project's own `.claude/rules/`.
-  `/kb:init` copies them there; commit the result.
+  `kb:init` copies them there (it runs by itself when the folder is missing); commit the result.
 - **Permission rules** cannot ship in a plugin. `guard`'s hooks enforce the same denials; the
   deny list is in `plugins/guard/settings.recommended.json` for a second layer.
 
@@ -65,8 +65,15 @@ want it.
 
 - `.claude/qg.yml` — Quality Gate overrides (base branch, constraints for `decide`, privacy law,
   language). Example: `plugins/qg/examples/qg.yml`.
-- `.claude/rules/wyner/` — written by `/kb:init`.
+- `.claude/rules/wyner/` — written by `kb:init`.
 - Project facts (build commands, domain terms) stay in the project's own `CLAUDE.md`.
+
+## What runs by itself
+
+Every skill and agent loads on its own when the request matches its description (Claude always
+sees each skill's name and description), and the `wf` session banner adds a map of which skill
+to use for what. The `guard` hooks run on every matching tool call. Only the Quality Gate is
+manual: type `/qg:feature`, `/qg:bug` or `/qg:decide`.
 
 ## One severity scale
 

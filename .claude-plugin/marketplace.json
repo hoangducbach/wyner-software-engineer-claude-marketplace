@@ -13,7 +13,7 @@
       "name": "wf",
       "source": "./plugins/wf",
       "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "development",
       "keywords": [
         "workflow",
@@ -65,8 +65,8 @@
     {
       "name": "kb",
       "source": "./plugins/kb",
-      "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, templates). /kb:init copies the rules into a project.",
-      "version": "1.0.1",
+      "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, templates). kb:init installs the rules into a project, on its own when they are missing.",
+      "version": "1.1.0",
       "category": "development",
       "keywords": [
         "knowledge",
