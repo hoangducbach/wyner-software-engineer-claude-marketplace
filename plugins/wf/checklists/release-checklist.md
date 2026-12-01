@@ -1,6 +1,6 @@
 # Release checklist
 
-Used by `release-management`. Complete top to bottom; each item needs evidence, not just a
+Used by `wf:ship`. Complete top to bottom; each item needs evidence, not just a
 tick. The security-specific gate is a separate file so that it can also run on its own:
 `pre-release-security-checklist.md` (skill `sec:secure-coding`).
 

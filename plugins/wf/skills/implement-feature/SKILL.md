@@ -1,6 +1,6 @@
 ---
 name: implement-feature
-description: Implements a feature or behavior change test-first (red, green, refactor) in small verified steps, using the project's own conventions and tooling and this workflow's rules. Use when the user asks to add, build, implement, create or extend functionality such as endpoints, components, commands, functions or integrations, or says "make X work", even if tests are never mentioned. Not for a bug whose cause is unknown (use debug-root-cause), restructuring with no behavior change (use refactor), or design and planning only (use system-design or task-breakdown).
+description: Implements a feature or behavior change test-first (red, green, refactor) in small verified steps, using the project's own conventions and tooling and this workflow's rules. Use when the user asks to add, build, implement, create or extend functionality such as endpoints, components, commands, functions or integrations, or says "make X work", even if tests are never mentioned. Not for a bug whose cause is unknown (use wf:debug), restructuring with no behavior change (use wf:refactor), or design and planning only (use wf:plan).
 compatibility: Claude Code with the wyner wf plugin. Uses the kb, cr, sec and qg plugins when installed. Needs git and python3.
 metadata:
   author: wyner
@@ -65,7 +65,7 @@ and recommend independent `cr:peer-review` (and `sec:appsec-review` for auth, in
 - Never weaken a test to get green: no deleting assertions, `skip`, or changing the expected value
   to match wrong output. Fix the code, or stop and explain why the test is wrong.
 - Stay in scope. Note unrelated problems you see; don't fix them in this change.
-- Commit, push or open a PR only when the user asks (`git-commit-pr` helps when they do).
+- Commit, push or open a PR only when the user asks (`wf:ship` does it when they do).
 - Where TDD is genuinely impractical (exploratory UI, thin glue), still add at least one
   integration or smoke test, or give exact manual steps, and say that is what you did.
 - If you cannot run the tests (missing services, secrets), say so plainly and say what you did instead.
@@ -106,4 +106,4 @@ Recommend `sec:appsec-review` before merge, because it changes authentication.
 - **The first test passes immediately.** Then it isn't testing new behavior. Tighten it until it fails.
 - **Requirements are contradictory.** Stop, show the contradiction, and ask.
 - **The change turns out to be large.** Stop after the first slice, show it, and propose the split
-  (`task-breakdown`) instead of delivering one huge change.
+  (`wf:plan`) instead of delivering one huge change.

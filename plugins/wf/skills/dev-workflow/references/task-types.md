@@ -20,9 +20,9 @@ New behavior. The path is longest here, so this is where scaling matters most.
 | Design | Skip, unless the change adds a component, an API or a data model | Design doc, ADR for hard-to-reverse decisions, API contract first | `kb:design` (`architecture.md`, `templates/design-doc.md`, `templates/adr.md` in `kb:ops`); `/qg:decide` to pick between options |
 | Plan | Skip | Vertical slices mapped to ACs, ordered by dependency and risk | `wf:plan` |
 | Build | Test first, implement, refactor | Same, one slice at a time, small commits | `wf:implement-feature` |
-| Verify | Project's format, lint, type check, tests | Plus integration and e2e where they exist | `testing.md` in `kb:code` |
+| Verify | Project's format, lint, type check, tests | Plus integration and e2e where they exist; gaps filled | `wf:test` |
 | Review | Self-check against DoD items that fit | Independent peer-review; appsec-review if it touches auth, input, data, dependencies or infra; then the gate verdict | `cr:peer-review` in `cr:code-reviewer`, `sec:appsec-review` in `sec:security-auditor`, `/qg:feature` |
-| Ship | Only if asked: Conventional Commit, PR from template | Plus CHANGELOG, docs, CI green | `git-workflow.md`, `documentation.md`, `templates/pr.md` in `kb:ops` |
+| Ship | Only if asked: Conventional Commit, PR from template | Plus CHANGELOG, docs, CI green | `wf:ship` |
 
 Threat model is required (any depth) for a new service, an auth change, new external input, or
 new personal data: `threat-modeling.md` (skill `sec:secure-coding`). At light depth, flag the need and
@@ -33,7 +33,7 @@ offer; do not skip the check silently.
 The cause may be unknown, so understanding comes before changing code.
 
 1. **Reproduce.** Get a failing case: a command, a request or a test. If you can't reproduce it, say so and gather evidence instead of guessing a fix.
-2. **Root cause.** Isolate, form a hypothesis, verify it (logs and traces: `logging-observability.md` in `kb:ops`). Fix the cause, not the symptom.
+2. **Root cause.** Isolate, form a hypothesis, verify it (`wf:debug`). Fix the cause, not the symptom.
 3. **Failing test first.** A regression test that fails for the reported reason.
 4. **Minimal fix.** Smallest change that makes the test pass. Resist drive-by cleanups.
 5. **Verify.** Full test suite and linter; confirm the original reproduction is fixed.
@@ -44,7 +44,7 @@ The cause may be unknown, so understanding comes before changing code.
 
 Behavior must not change, so the tests are the safety net.
 
-1. **Pin behavior.** Make sure tests cover what you'll touch; if not, write characterization tests that record current behavior first (`testing.md` in `kb:code`).
+1. **Pin behavior.** Make sure tests cover what you'll touch; if not, write characterization tests that record current behavior first (`wf:refactor`).
 2. **One change at a time.** Rename, extract, move, simplify: each step keeps the tests green. Commit between steps.
 3. **No behavior changes mixed in.** If you find a bug, note it and fix it in a separate change.
 4. **Verify.** The same tests pass without modification; lint and types clean.

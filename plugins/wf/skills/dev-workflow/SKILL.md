@@ -101,7 +101,7 @@ Type: feature, light. Detect stack, read the neighboring flag handling, write a 
 
 **Deep.** User: "build the password-reset flow, production-ready, full process."
 Type: feature, deep. requirement-analysis (including abuse cases) → threat model (auth change) →
-system-design → task-breakdown → implement-feature per slice with tests first → independent
+wf:plan → kb:design → implement-feature per slice with tests first → independent
 peer-review → appsec-review → docs and CHANGELOG. Report all gates with evidence.
 
 **In between.** User: "add a column to the users table for phone number."

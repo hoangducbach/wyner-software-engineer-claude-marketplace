@@ -13,6 +13,11 @@ Makes Claude work like a disciplined senior engineer, light by default.
   AC rules: write the result, not how; easy to observe; checkable by hand (a `Check:` line);
   specific to this issue (generic items are DoD); error cases start with "If".
 - **`/wf:implement-feature`** builds test-first: red, green, refactor, verify, self-check.
+- **`/wf:debug`** reproduce → root cause → failing test → smallest fix → same pattern elsewhere.
+- **`/wf:test`** fill test gaps by risk, prove each test can fail, fix flaky tests at the source.
+- **`/wf:refactor`** pin behavior with tests, then small steps that keep them green, no behavior change.
+- **`/wf:ship`** Definition of Done check, Conventional Commits, PR description (what/why, ACs,
+  verification, rollback), SemVer release; never AI attribution, never a `claude/…` branch.
 - `checklists/`: Definition of Ready, Definition of Done, release checklist.
 
 Works alone; uses `kb`, `cr`, `sec` and `qg` when installed. Needs `python3` and `git`.

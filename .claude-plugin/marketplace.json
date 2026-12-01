@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "wf",
       "source": "./plugins/wf",
-      "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:plan writes the goal, acceptance criteria (observable results, If-cases for errors, a manual check each) and vertical slices; /wf:implement-feature builds test-first.",
-      "version": "1.4.0",
+      "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables, skill map and stack detection loaded every session. Skills: dev-workflow (orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates), plan (goal, acceptance criteria, vertical slices), implement-feature (test-first), debug (root cause and regression test), test (fill gaps, fix flaky tests), refactor (behavior-preserving steps), ship (Conventional Commits, PR description, SemVer release, no AI attribution).",
+      "version": "1.5.0",
       "category": "development",
       "keywords": [
         "workflow",

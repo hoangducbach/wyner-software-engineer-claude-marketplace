@@ -17,8 +17,9 @@ installed: do the phase yourself with the project's conventions and say so.
 | Design, RFC, ADR | `kb:design` + `/qg:decide --adr` | — | `architecture.md`, `design-patterns.md`, `cloud-design-patterns.md`, `well-architected.md`, `api-design.md`, `database.md` |
 | Choose between 2–4 options | `/qg:decide` | runs its own subagent | `qg` weights and knock-out rules |
 | Build a feature test-first | `wf:implement-feature` | — | `kb:code` (`testing.md`, language file); `input-output.md` in `sec:secure-coding` |
-| Write or extend tests, refactor safely | `kb:code` | — | `testing.md`, `code-structure.md` |
-| Find a bug's cause | (you) | — | `logging-observability.md` in `kb:ops` |
+| Write or extend tests, fix flaky tests | `wf:test` | — | `testing.md` in `kb:code` |
+| Restructure without behavior change | `wf:refactor` | — | `principles.md`, `code-structure.md` in `kb:code` |
+| Find a bug's cause and fix it | `wf:debug` | — | `testing.md` in `kb:code`; `logging-observability.md` in `kb:ops` |
 | Schema or data migration, API endpoints | `kb:design` | — | `database.md`, `api-design.md`; `api-security.md` in `sec:secure-coding` |
 | Review a diff | `cr:peer-review` | `cr:code-reviewer` | `code-review-standard.md` in `cr:peer-review` |
 | Draft a paste-ready PR review message | `cr:pr-review-message` | — | the ticket's acceptance criteria |
@@ -26,7 +27,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Security audit, threat model | `sec:appsec-review` | `sec:security-auditor` | all of `sec:secure-coding` |
 | Dependency risk | `sec:secure-coding` | — | `supply-chain.md`; `dependencies.md` in `kb:ops` |
 | Performance investigation | `kb:design` | — | `performance.md`; `logging-observability.md` in `kb:ops` |
-| Commit and PR | `kb:ops` | — | `git-workflow.md`, `templates/pr.md` |
+| Commit, PR, release | `wf:ship` | — | `git-workflow.md`, `templates/pr.md`, `templates/changelog.md` in `kb:ops` |
 | CI/CD, Docker, IaC, observability | `kb:ops` | — | `devops.md`, `logging-observability.md`; `infra-container.md`, `secrets.md` in `sec:secure-coding` |
 | Release, rollback plan | `checklists/release-checklist.md` | — | `git-workflow.md`, `templates/runbook.md` in `kb:ops`; pre-release checklist in `sec:secure-coding` |
 | Postmortem, README, runbook | `kb:ops` | — | `documentation.md`, `templates/` |

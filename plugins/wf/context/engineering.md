@@ -45,6 +45,8 @@ surrounding code win over every default here.
 | Auth, input handling, secrets, crypto, privacy, supply chain, threat model | `sec:secure-coding` |
 | Plan work, write acceptance criteria, slice an issue | `wf:plan` |
 | Build test-first | `wf:implement-feature` |
+| Find a bug's cause and fix it · add or fix tests · restructure safely | `wf:debug` · `wf:test` · `wf:refactor` |
+| Commit, PR, release (only when asked) | `wf:ship` |
 | Review a diff · draft a PR review message | `cr:peer-review` · `cr:pr-review-message` |
 | Security review | `sec:appsec-review` |
 | Install or refresh the coding rules in this project | `kb:init` |
