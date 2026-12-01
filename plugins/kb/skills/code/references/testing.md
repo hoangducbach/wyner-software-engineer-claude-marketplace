@@ -106,7 +106,7 @@ buggy output hides the bug. Fix the code, or stop and explain why the test is wr
 
 ## Verify
 
-Run the project's test command (see `skills/code/references/languages/`<lang>.md`) with coverage. Use
+Run the project's test command (see `skills/code/references/languages/<lang>.md`) with coverage. Use
 the coverage diff in CI (`diff-cover`, Codecov patch coverage) to check new code.
 
 ## Sources

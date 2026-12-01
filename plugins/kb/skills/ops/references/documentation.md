@@ -41,7 +41,7 @@ retries += 1
 - Every public function, class, module and endpoint gets a docstring: what it does, its
   parameters and return value, the errors it raises, and any side effects. Use your language's
   format (Google-style docstrings, JSDoc/TSDoc, Javadoc, KDoc, GoDoc, rustdoc, XML docs); see
-  the Docs section of `skills/code/references/languages/`<lang>.md`.
+  the Docs section of `skills/code/references/languages/<lang>.md`.
 - Document the contract, not the implementation, so the docstring stays true after a refactor.
 - Include a short example for anything non-obvious. Doctests or compiled examples keep examples honest.
 

@@ -1,0 +1,13 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  in order to: to
+  is able to: can
+  has the ability to: can
+  at this point in time: now
+  due to the fact that: because
+  make use of: use
+  utilize: use
+  in the event that: if

@@ -8,12 +8,14 @@
    context/, skills/, modes/, decide/) resolves: relative to the skill, its plugin root, or a
    skill or plugin root elsewhere in the marketplace (cross-plugin references).
 4. Files shipped in more than one plugin stay identical.
+5. plugins/wyner matches what tools/build_unified.py builds from the six plugins.
 Exit 1 on any problem.
 """
 from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -88,7 +90,18 @@ def check_shared() -> None:
             problems.append(f"shared file drifted: plugins/{a} != plugins/{b} (copy one over the other)")
 
 
+def check_unified() -> None:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "build_unified.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        problems.extend(line.lstrip("✗ ") for line in result.stdout.splitlines() if line.strip())
+        problems.append("run: python3 tools/build_unified.py")
+
+
 def main() -> int:
+    check_unified()
     check_manifests()
     check_skills()
     check_paths()

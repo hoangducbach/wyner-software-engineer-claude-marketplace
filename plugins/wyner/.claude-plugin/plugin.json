@@ -1,0 +1,23 @@
+{
+  "name": "wyner",
+  "displayName": "Wyner (all in one)",
+  "version": "1.0.0",
+  "description": "All six wyner plugins in one, under one prefix: /wyner:qg-feature, wyner:wf-plan, wyner:wf-debug, wyner:kb-code, wyner:cr-peer-review, wyner:sec-appsec-review and the rest, plus the guard hooks and the session banner. Install this or the separate plugins (wf, qg, cr, sec, kb, guard), not both.",
+  "author": {
+    "name": "wyner (hoangducbach)",
+    "url": "https://github.com/hoangducbach"
+  },
+  "homepage": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace/tree/main/plugins/wyner",
+  "repository": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace",
+  "keywords": [
+    "all-in-one",
+    "workflow",
+    "quality-gate",
+    "code-review",
+    "security",
+    "knowledge",
+    "hooks"
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
+}

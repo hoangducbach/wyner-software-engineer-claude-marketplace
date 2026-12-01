@@ -1,7 +1,7 @@
 {
   "name": "kb",
   "displayName": "Knowledge Base",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, writing style with Vale, templates). kb:init installs the rules into a project, on its own when they are missing.",
   "author": {
     "name": "wyner (hoangducbach)",

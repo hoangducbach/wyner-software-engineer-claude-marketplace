@@ -1,0 +1,17 @@
+# Example .claude/qg.yml for a repository. Copy it to <repo>/.claude/qg.yml and keep only the
+# keys you change; every other key keeps the plugin default (config.yml at the qg plugin root).
+# These constraints come from a project with an AGENTS.md that sets operator-authority rules.
+
+base_branch: origin/main
+privacy_law: "VN Decree 13/2023"
+lang: vi
+
+decide_constraints:
+  - "Operator authority (create, update, freeze, settle, refund, event writes, API-key changes) and house withdrawals are never exercisable by an LLM, web page, frontend, CI or one machine (AGENTS.md rule 4)"
+  - "Smallest sufficient design: every component serves a requirement in inputs/brief.md (AGENTS.md rule 3)"
+  - "No mainnet transaction, production deploy, new provider account or purchase (AGENTS.md rule 8)"
+
+# ADRs under docs/adr change only through a design change, so qg writes elsewhere.
+adr_dir: decisions/qg
+
+assumed_controls: []

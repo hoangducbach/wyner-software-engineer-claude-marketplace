@@ -13,7 +13,14 @@ plugins/<name>/
   skills/<skill>/references/        knowledge used by that skill only
   agents/, hooks/hooks.json, scripts/, checklists/, context/   when the plugin needs them
 tools/check.py                      repository checks
+tools/build_unified.py              builds plugins/wyner from the six plugins
 ```
+
+`plugins/wyner` is generated: every skill becomes `wyner:<plugin>-<skill>` and every
+cross-reference is rewritten to match. Never edit it by hand. Change the separate plugin, run
+`python3 tools/build_unified.py`, and commit both. `tools/check.py` fails when it is out of date.
+Only its `README.md` and icon are hand-written. Bump the `wyner` version in `marketplace.json`
+whenever any plugin's version changes.
 
 Plugin names are short abbreviations (`wf` workflow, `qg` quality gate, `cr` code review,
 `sec` security, `kb` knowledge base); a word that has no common abbreviation stays whole (`guard`).
@@ -72,6 +79,10 @@ Bump `version` in the plugin's `plugin.json` and its entry in `marketplace.json`
 MINOR; wording is PATCH). Users get updates with `claude plugin marketplace update wyner`.
 
 ## Before committing
+
+```bash
+python3 tools/build_unified.py
+```
 
 ```bash
 python3 tools/check.py

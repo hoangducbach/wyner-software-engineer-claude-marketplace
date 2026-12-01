@@ -13,6 +13,12 @@ Claude Code plugin marketplace. Layout, conventions and checks: `CONTRIBUTING.md
 
 ## Before every commit
 
+Edit the six separate plugins only; `plugins/wyner` is generated from them.
+
+```bash
+python3 tools/build_unified.py
+```
+
 ```bash
 python3 tools/check.py
 ```

@@ -11,13 +11,16 @@ does only what you asked; the full process runs when you ask for it ("thorough",
 claude plugin marketplace add hoangducbach/wyner-software-engineer-claude-marketplace
 ```
 
-```bash
-claude plugin install wf@wyner
-```
+Then pick **one** of two ways. Same skills, hooks and agents; only the names differ.
 
-Install the others the same way (`qg@wyner`, `cr@wyner`, `sec@wyner`, `kb@wyner`, `guard@wyner`),
-or inside Claude Code run `/plugin` and pick them from the `wyner` marketplace. Each plugin works
-alone; together they hand work to each other.
+| | Install | Names |
+|---|---|---|
+| **All in one** | `claude plugin install wyner@wyner` | `/wyner:qg-feature`, `wyner:wf-plan`, `wyner:kb-code`, `wyner:cr-peer-review`, … |
+| **Separate plugins** | `claude plugin install wf@wyner` and the same for `qg`, `cr`, `sec`, `kb`, `guard` | `/qg:feature`, `wf:plan`, `kb:code`, `cr:peer-review`, … |
+
+Separate plugins let you install only what you want and turn one off on its own (for example
+`guard`). Don't install both ways: every skill would appear twice and every hook would run twice.
+Inside Claude Code, `/plugin` lists them all under the `wyner` marketplace.
 
 ## Plugins
 
@@ -87,7 +90,12 @@ MIT, see [LICENSE](LICENSE).
 
 ## Develop
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Before every commit:
+See [CONTRIBUTING.md](CONTRIBUTING.md). Edit the six separate plugins only; `plugins/wyner` is
+generated from them. Before every commit:
+
+```bash
+python3 tools/build_unified.py
+```
 
 ```bash
 python3 tools/check.py

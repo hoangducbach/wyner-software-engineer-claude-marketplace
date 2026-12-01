@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' hedges. State it, or ask it as a question."
+level: suggestion
+ignorecase: true
+tokens:
+  - I think
+  - it seems
+  - might possibly
+  - could potentially
+  - sort of
+  - kind of
