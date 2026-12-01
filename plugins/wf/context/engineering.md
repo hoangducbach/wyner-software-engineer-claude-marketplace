@@ -43,6 +43,7 @@ surrounding code win over every default here.
 | Architecture, design and cloud patterns, Well-Architected, API design, database, performance | `kb:design` |
 | CI/CD, Docker, IaC, logging/metrics/tracing, dependencies, git/commits/PRs, docs and templates | `kb:ops` |
 | Auth, input handling, secrets, crypto, privacy, supply chain, threat model | `sec:secure-coding` |
+| Plan work, write acceptance criteria, slice an issue | `wf:plan` |
 | Build test-first | `wf:implement-feature` |
 | Review a diff · draft a PR review message | `cr:peer-review` · `cr:pr-review-message` |
 | Security review | `sec:appsec-review` |

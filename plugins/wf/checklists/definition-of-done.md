@@ -6,7 +6,7 @@ request. Mark an item n/a with a reason; never leave it blank. Don't report done
 each item needs evidence (the command you ran and its result).
 
 ## Behavior
-- [ ] Every acceptance criterion is met, and each one is covered by a test.
+- [ ] Every acceptance criterion is met (its `Check:` step passes by hand), and each one is covered by a test.
 - [ ] New behavior has tests; a bug fix has a regression test that failed before the fix.
 - [ ] Edge cases and error paths are handled and tested (empty, invalid, unauthorized, failure).
 

@@ -9,6 +9,9 @@ Makes Claude work like a disciplined senior engineer, light by default.
 - **`/wf:dev-workflow`** classifies the task (feature, bugfix, refactor, hotfix, infra), runs only
   the phases it needs, and reports each gate with evidence. In deep mode it hands review to the
   `cr:code-reviewer` and `sec:security-auditor` agents and finishes with `/qg:feature` or `/qg:bug`.
+- **`/wf:plan`** turns an issue into a goal, numbered acceptance criteria and vertical slices.
+  AC rules: write the result, not how; easy to observe; checkable by hand (a `Check:` line);
+  specific to this issue (generic items are DoD); error cases start with "If".
 - **`/wf:implement-feature`** builds test-first: red, green, refactor, verify, self-check.
 - `checklists/`: Definition of Ready, Definition of Done, release checklist.
 

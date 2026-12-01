@@ -2,13 +2,15 @@
 
 A task is ready to start when the answer to "how will we know it's done?" is already written
 down. Starting earlier means discovering the requirements by building the wrong thing. Used by
-`requirement-analysis` as its exit gate. For a small change, a one-line check is enough: only
+`wf:plan` as its exit gate. For a small change, a one-line check is enough: only
 the items marked **always** apply.
 
 ## Always
 - [ ] **The goal is stated** as a user or business outcome, not as a solution.
-- [ ] **Acceptance criteria are testable**: each is a concrete Given / When / Then, or a measurable
-      condition. "Works well" is not testable.
+- [ ] **Acceptance criteria follow the five rules** (`skills/plan/references/acceptance-criteria.md`):
+      each states a result, not how to build it; the result is easy to observe; it can be checked
+      by hand without a test (it has a `Check:` line); it is specific to this issue (generic items
+      are in the Definition of Done); error cases are written `If <condition>, <result>.`
 - [ ] **Scope is explicit**: what is in, and what is deliberately out.
 
 ## For anything beyond a small change

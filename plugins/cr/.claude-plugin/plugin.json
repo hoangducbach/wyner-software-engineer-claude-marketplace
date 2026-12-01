@@ -1,7 +1,7 @@
 {
   "name": "cr",
   "displayName": "Code Review",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
   "author": {
     "name": "wyner (hoangducbach)",

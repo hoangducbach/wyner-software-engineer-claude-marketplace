@@ -16,9 +16,9 @@ New behavior. The path is longest here, so this is where scaling matters most.
 
 | Phase | Light | Deep | Use |
 |---|---|---|---|
-| Ready | Restate the goal and acceptance criteria in two or three lines | Full user stories, Given/When/Then, edge cases, NFRs, DoR checklist | you; `checklists/definition-of-ready.md` |
+| Ready | Restate the goal and acceptance criteria in two or three lines | Full plan: ACs by the five rules, `If` cases, assumptions, questions, DoR checklist | `wf:plan` |
 | Design | Skip, unless the change adds a component, an API or a data model | Design doc, ADR for hard-to-reverse decisions, API contract first | `kb:design` (`architecture.md`, `templates/design-doc.md`, `templates/adr.md` in `kb:ops`); `/qg:decide` to pick between options |
-| Plan | Skip | Vertical slices with order and estimates | you; `git-workflow.md` in `kb:ops` for slice size |
+| Plan | Skip | Vertical slices mapped to ACs, ordered by dependency and risk | `wf:plan` |
 | Build | Test first, implement, refactor | Same, one slice at a time, small commits | `wf:implement-feature` |
 | Verify | Project's format, lint, type check, tests | Plus integration and e2e where they exist | `testing.md` in `kb:code` |
 | Review | Self-check against DoD items that fit | Independent peer-review; appsec-review if it touches auth, input, data, dependencies or infra; then the gate verdict | `cr:peer-review` in `cr:code-reviewer`, `sec:appsec-review` in `sec:security-auditor`, `/qg:feature` |

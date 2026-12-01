@@ -12,8 +12,8 @@
     {
       "name": "wf",
       "source": "./plugins/wf",
-      "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
-      "version": "1.2.0",
+      "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:plan writes the goal, acceptance criteria (observable results, If-cases for errors, a manual check each) and vertical slices; /wf:implement-feature builds test-first.",
+      "version": "1.3.0",
       "category": "development",
       "keywords": [
         "workflow",
@@ -26,7 +26,7 @@
       "name": "qg",
       "source": "./plugins/qg",
       "description": "/qg:feature, /qg:bug, /qg:decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "development",
       "keywords": [
         "quality-gate",
@@ -41,7 +41,7 @@
       "name": "cr",
       "source": "./plugins/cr",
       "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "development",
       "keywords": [
         "code-review",
@@ -66,7 +66,7 @@
       "name": "kb",
       "source": "./plugins/kb",
       "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, templates). kb:init installs the rules into a project, on its own when they are missing.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "development",
       "keywords": [
         "knowledge",

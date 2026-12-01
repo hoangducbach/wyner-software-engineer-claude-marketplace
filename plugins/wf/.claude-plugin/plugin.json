@@ -1,8 +1,8 @@
 {
   "name": "wf",
   "displayName": "Workflow",
-  "version": "1.2.0",
-  "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
+  "version": "1.3.0",
+  "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:plan writes the goal, acceptance criteria (observable results, If-cases for errors, a manual check each) and vertical slices; /wf:implement-feature builds test-first.",
   "author": {
     "name": "wyner (hoangducbach)",
     "url": "https://github.com/hoangducbach"

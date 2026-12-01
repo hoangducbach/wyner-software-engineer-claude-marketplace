@@ -20,7 +20,7 @@ Two or three sentences: what we're building and why now.
 
 ## 3. Background and requirements
 
-- **User stories and acceptance criteria:** link or list (Given / When / Then).
+- **Acceptance criteria:** link or list, numbered, each a result someone can observe, error cases as `If <condition>, <result>.` (rules: `wf:plan`).
 - **Non-functional requirements:** performance targets (for example p95 under 200 ms at 500 rps), availability,
   security, scale, accessibility, i18n.
 - **Constraints:** deadlines, existing systems, compliance.

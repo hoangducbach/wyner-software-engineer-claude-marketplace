@@ -35,6 +35,7 @@ Work through the ticket for yourself (the table is not part of the message; a mi
 - Every call site, file or flow the ticket names must be found in the diff. A named site that is missing is a finding, even when it looks unused (grep its callers and say so).
 - State what cannot be verified from code (real devices or third-party services, staging data, other browsers, production config). Do not mark it met.
 - Check that the PR body's claims match the diff (counts, file names, "no behavior change").
+- Items every PR needs (tests, docs, lint) are Definition of Done, not ACs: report a gap there as a normal finding, not as a missed AC.
 
 ## 3. Conventions and patterns
 

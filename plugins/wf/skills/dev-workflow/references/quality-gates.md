@@ -12,7 +12,7 @@ gates below run in order; a task only needs the gates for the phases its depth i
 
 | Gate | Passes when | Evidence to show | Checked by |
 |---|---|---|---|
-| **Ready** | Goal, testable acceptance criteria and scope are written down | The criteria list; `checklists/definition-of-ready.md` items (light: the "Always" group) | you |
+| **Ready** | Goal, scope and acceptance criteria that pass the five rules (`wf:plan`) are written down | The criteria list; `checklists/definition-of-ready.md` items (light: the "Always" group) | you |
 | **Design approved** | A design exists for the change, and the user (or owner) accepted it | Design doc or short written proposal, plus the user's go-ahead | you, then the user |
 | **Tests written** | Acceptance criteria each map to a test, and new tests fail for the right reason before the code | Test names, and the failing run (red) output | you (`wf:implement-feature`) |
 | **Implementation checks** | Project's format, lint, type check and tests pass | The exact commands and their summary lines (for example `pytest -q: 41 passed`) | you |

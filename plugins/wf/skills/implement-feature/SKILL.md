@@ -27,15 +27,16 @@ it, and a test you have seen fail for the right reason is the only kind you can 
 
 Default to **light**: restate the criteria in a few lines, run the loop, verify, report. No design
 doc, no agents, no checklist beyond the items that fit. Go **deep** when the user asks for it
-("thorough", "production-ready", "kỹ", "đầy đủ") or the feature is large or risky: write the
-acceptance criteria out as Given/When/Then, check the design first (`system-design`), build one
+("thorough", "production-ready", "kỹ", "đầy đủ") or the feature is large or risky: get the
+acceptance criteria from `wf:plan` (or write them by its five rules), check the design first (`kb:design`), build one
 vertical slice at a time, run the full Definition of Done (`checklists/definition-of-done.md`),
 and recommend independent `cr:peer-review` (and `sec:appsec-review` for auth, input, data, dependencies or infra).
 
 ## Steps
 
 1. **Understand.** State the goal and the acceptance criteria in two to five lines, plus any
-   assumptions. Ask a question only if a wrong guess would be costly; otherwise proceed and make
+   assumptions. Use the issue's ACs if it has them; otherwise write them by the rules in
+   `skills/plan/references/acceptance-criteria.md` (results, observable, `If …` for errors). Each AC gets at least one test. Ask a question only if a wrong guess would be costly; otherwise proceed and make
    the assumption visible so the user can correct it.
 2. **Learn the project.** Run `python3 "${CLAUDE_SKILL_DIR}/../../scripts/detect_stack.py"`. Read two or three
    neighboring files to match structure, naming, error handling and test layout. Search for an
@@ -91,8 +92,8 @@ command output for each claim.
 Red: tests for spaces, accents, punctuation, empty input. Green: the function. Wire it into the URL
 builder with one more test. Run `pnpm test` and `pnpm lint`. Report. Done in a few minutes.
 
-**Deep.** User: "implement the login endpoint, production-ready." Criteria written as Given/When/Then
-(including lockout and generic errors), design checked against `auth-session.md` (skill `sec:secure-coding`),
+**Deep.** User: "implement the login endpoint, production-ready." Criteria from `wf:plan`
+(including `If` cases for lockout and unknown accounts), design checked against `auth-session.md` (skill `sec:secure-coding`),
 slices: happy path, bad password, lockout, session rotation. Tests first for each. Full DoD run.
 Recommend `sec:appsec-review` before merge, because it changes authentication.
 

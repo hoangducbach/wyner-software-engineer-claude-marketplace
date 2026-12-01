@@ -36,6 +36,8 @@ Graded only in `/qg:bug`, at every level and every severity.
 
 ## Notes
 
+- An acceptance criterion states an observable result specific to this issue; error cases read `If <condition>, <result>`. A generic item (tests pass, reviewed, documented) is Definition of Done, not an AC: never grade it under F1–F3.
+
 - F1–F3 are N/A when no acceptance criteria exist (bug mode without AC, or a refactor).
 - A missing test is graded once: under F2 (feature) or B4 (bug), not also under F10.
 - Sources: ISO/IEC 25010:2023; ISO/IEC/IEEE 29119-4:2021 (test techniques); IEEE 1044-2009; MITRE CWE 4.x; SemVer 2.0.0.
