@@ -1,8 +1,8 @@
 {
   "name": "sec",
   "displayName": "Security",
-  "version": "1.0.0",
-  "description": "Application security: sec:appsec-review (OWASP Top 10:2025 mapped findings, scanners, threat model, BLOCK / FIX BEFORE RELEASE / PASS), sec:secure-coding knowledge base, and an independent sec:security-auditor agent.",
+  "version": "2.0.0",
+  "description": "Application security: sec:appsec-review (OWASP Top 10:2025 mapped Blocker/Major/Minor findings, scanners, threat model, BLOCK / PASS WITH NOTES / PASS), sec:secure-coding knowledge base, and an independent sec:security-auditor agent.",
   "author": {
     "name": "wyner (hoangducbach)",
     "url": "https://github.com/hoangducbach"
@@ -14,5 +14,7 @@
     "owasp",
     "appsec",
     "threat-model"
-  ]
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

@@ -57,4 +57,4 @@ are in `skills/appsec-review/references/`. Standards behind each item are linked
 
 ## Verdict
 
-`BLOCK` (any critical or high open) · `FIX BEFORE RELEASE` (medium) · `PASS` (low or none).
+`BLOCK` (any Blocker open) · `PASS WITH NOTES` (a Major) · `PASS` (Minor or none). Scanner "critical"/"high" counts as a Blocker when reachable.

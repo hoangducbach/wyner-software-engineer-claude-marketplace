@@ -19,13 +19,13 @@ each item needs evidence (the command you ran and its result).
 
 ## Review
 - [ ] Independent code review done by an agent or person other than the author, with no open
-      blocker findings (`peer-review`).
+      Blocker findings (`cr:peer-review`).
 - [ ] Review comments are resolved, or have a reply explaining why not.
 
 ## Security and privacy
 - [ ] No secrets in code, config, tests, logs or docs; the secret scan is clean.
 - [ ] Inputs validated, authorization checked per object, and output encoded where relevant.
-- [ ] Security review done, with no open high or critical findings, if the change touches auth,
+- [ ] Security review done, with no open Blocker findings (`sec:appsec-review`), if the change touches auth,
       input, personal data, dependencies or infrastructure (`appsec-review`).
 - [ ] New dependencies are vetted; the lockfile is updated; SCA shows no new high vulnerabilities.
 - [ ] New personal data is justified, classified, and kept out of logs.

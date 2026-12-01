@@ -6,7 +6,7 @@ whole release safe to ship, and can we cope if it isn't?". Used by `release-mana
 
 ## Code and dependencies
 - [ ] All changes in the release passed `appsec-review` where they touched auth, input, data,
-      dependencies or infra, with no open high or critical findings.
+      dependencies or infra, with no open Blocker findings.
 - [ ] Full SCA run on the release commit: no reachable high or critical vulnerabilities with an
       available fix. Accepted exceptions are listed with an owner and an expiry date.
 - [ ] Secret scan of the full release range is clean (`gitleaks detect --log-opts "<prev-tag>..HEAD"`).

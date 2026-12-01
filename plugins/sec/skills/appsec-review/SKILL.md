@@ -48,7 +48,7 @@ independent `sec:security-auditor` agent.
 |---|---|---|
 | Scope | The diff and the code it calls | Plus the surrounding module, config and dependencies |
 | Threat model | Say if one is needed (triggers in `threat-modeling.md`) | Write it |
-| Findings | Critical, high and medium | All, including low and informational |
+| Findings | Blocker and Major | All, including Minor |
 | Reviewer | You, labelled as a self-review if you wrote the code | A fresh `sec:security-auditor` agent given the diff and context, not your reasoning |
 
 ## Steps
@@ -72,20 +72,23 @@ independent `sec:security-auditor` agent.
    a question or an observation, not a vulnerability. Writing a failing local unit test is good
    evidence if the user wants it.
 6. **Rate severity** (table below), then write the report with `references/report-template.md`.
-7. **Give the verdict**: `BLOCK` (any open critical or high), `FIX BEFORE RELEASE` (medium), or `PASS`
-   (low or none), and say what you did not review.
+7. **Give the verdict**: `BLOCK` (any open Blocker), `PASS WITH NOTES` (a Major, or a Question that
+   could be a Blocker), or `PASS` (Minor or none), and say what you did not review.
 
 ## Severity
 
-Rate by impact and by how reachable the flaw is, not by how scary the category sounds.
+The same scale as every wyner review (`cr:peer-review`, `qg:*`). Rate by impact and by how
+reachable the flaw is, not by how scary the category sounds.
 
-| Severity | Typical meaning | Example |
-|---|---|---|
-| **Critical** | Remote, unauthenticated compromise or mass data exposure | SQL injection on a public endpoint; hard-coded production secret in the repo |
-| **High** | Exploitable by an authenticated user for significant impact | Broken object-level authorization exposing other users' data; auth bypass |
-| **Medium** | Needs unusual conditions, or limited impact | Missing rate limit on login; verbose errors leaking internals |
-| **Low** | Defense-in-depth gap | Missing security header; weak but non-exploitable default |
-| **Info** | Observation, no direct risk | Outdated dependency with no reachable vulnerability |
+| Severity | Typical meaning | Example | CVSS / scanner equivalent |
+|---|---|---|---|
+| **Blocker** | Remote or unauthenticated compromise, mass data exposure, or an authenticated user gaining significant access | SQL injection on a public endpoint; hard-coded production secret; broken object-level authorization; auth bypass | Critical, High |
+| **Major** | Needs unusual conditions, or limited impact | Missing rate limit on login; verbose errors leaking internals | Medium |
+| **Minor** | Defense-in-depth gap or observation with no direct risk | Missing security header; outdated dependency with no reachable vulnerability | Low, Informational |
+| **Question** | Suspected, not shown: a location without a trigger or impact | "Is this endpoint behind the gateway's auth?" | Needs triage |
+
+Scanner severities are input, not findings: a scanner "High" becomes a Blocker only when it is
+reachable from the code under review.
 
 Lower the severity if the code path is unreachable or already mitigated elsewhere, and say why.
 
@@ -108,7 +111,7 @@ the areas reviewed and not reviewed.
 
 **Light.** User: "security check on my branch." Diff adds `POST /documents/{id}/share`. Standards:
 secure-coding, api-security, auth-session, input-output. Scanners: gitleaks and semgrep not installed
-(named as not run); osv-scanner clean. Finding: High, the handler loads the document by id with no
+(named as not run); osv-scanner clean. Finding: Blocker, the handler loads the document by id with no
 ownership check (BOLA). Fix and test described. Verdict: BLOCK. Recommend installing the scanners.
 
 **Deep.** User: "full security review before we launch the payments service." Threat model written,
@@ -119,6 +122,6 @@ covered, pre-release checklist attached.
 
 - **No scanners installed.** Review manually, say so prominently in the report, and list the install commands in `references/scanner-commands.md`.
 - **Scanner finds hundreds of issues.** Triage by severity and reachability; report the top ones and summarize the rest. Don't paste raw output.
-- **Probable false positive.** Say why (unreachable, test fixture, placeholder) and keep it as Info rather than dropping it silently.
+- **Probable false positive.** Say why (unreachable, test fixture, placeholder) and keep it as a Minor rather than dropping it silently.
 - **Change is too large to review well.** Say which parts you reviewed, and ask for a split or a narrower scope.
 - **The repo has no tests for the risky path.** That's a finding; propose the test.

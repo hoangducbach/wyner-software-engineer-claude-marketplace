@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Independent, read-only application security auditor. Give it the scope (diff, paths or design) and context, not the author's reasoning. It follows the sec:appsec-review skill, runs the installed scanners, writes a threat model when one is needed, and returns OWASP-mapped findings with a BLOCK, FIX BEFORE RELEASE or PASS verdict. Use for the security gate in deep mode.
+description: Independent, read-only application security auditor. Give it the scope (diff, paths or design) and context, not the author's reasoning. It follows the sec:appsec-review skill, runs the installed scanners, writes a threat model when one is needed, and returns OWASP-mapped findings with a BLOCK, PASS WITH NOTES or PASS verdict. Use for the security gate in deep mode.
 tools: Read, Grep, Glob, Bash, Skill
 ---
 

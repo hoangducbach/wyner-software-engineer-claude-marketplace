@@ -13,3 +13,12 @@ question needs, so nothing is loaded up front.
 
 Every file starts with the precedence note: the project's own tooling and the surrounding
 code's style win. Security standards are in the `sec` plugin.
+
+## Install
+
+```
+/plugin install kb --marketplace hoangducbach/wyner-software-engineer-claude-marketplace
+```
+
+Or, after `claude plugin marketplace add hoangducbach/wyner-software-engineer-claude-marketplace`:
+`claude plugin install kb@wyner`.

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "wf",
       "source": "./plugins/wf",
       "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development",
       "keywords": [
         "workflow",
@@ -40,8 +40,8 @@
     {
       "name": "cr",
       "source": "./plugins/cr",
-      "description": "Senior code review: cr:peer-review (blocker/should/nit with file:line and verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. Labels follow Google eng-practices and Conventional Comments.",
-      "version": "1.0.0",
+      "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
+      "version": "2.0.0",
       "category": "development",
       "keywords": [
         "code-review",
@@ -52,8 +52,8 @@
     {
       "name": "sec",
       "source": "./plugins/sec",
-      "description": "Application security: sec:appsec-review (OWASP Top 10:2025 mapped findings, scanners, threat model, BLOCK / FIX BEFORE RELEASE / PASS), sec:secure-coding knowledge base, and an independent sec:security-auditor agent.",
-      "version": "1.0.0",
+      "description": "Application security: sec:appsec-review (OWASP Top 10:2025 mapped Blocker/Major/Minor findings, scanners, threat model, BLOCK / PASS WITH NOTES / PASS), sec:secure-coding knowledge base, and an independent sec:security-auditor agent.",
+      "version": "2.0.0",
       "category": "development",
       "keywords": [
         "security",
@@ -66,7 +66,7 @@
       "name": "kb",
       "source": "./plugins/kb",
       "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, templates). /kb:init copies the rules into a project.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development",
       "keywords": [
         "knowledge",
@@ -79,8 +79,8 @@
     {
       "name": "guard",
       "source": "./plugins/guard",
-      "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages and reject every AI attribution mark, and run the project's formatter after edits.",
-      "version": "1.1.0",
+      "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages, reject every AI attribution mark in commits and pull requests, and run the project's formatter after edits.",
+      "version": "1.2.0",
       "category": "development",
       "keywords": [
         "hooks",

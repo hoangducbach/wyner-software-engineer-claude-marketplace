@@ -16,8 +16,8 @@ gates below run in order; a task only needs the gates for the phases its depth i
 | **Design approved** | A design exists for the change, and the user (or owner) accepted it | Design doc or short written proposal, plus the user's go-ahead | you, then the user |
 | **Tests written** | Acceptance criteria each map to a test, and new tests fail for the right reason before the code | Test names, and the failing run (red) output | you (`wf:implement-feature`) |
 | **Implementation checks** | Project's format, lint, type check and tests pass | The exact commands and their summary lines (for example `pytest -q: 41 passed`) | you |
-| **Code review** | No blocker findings from a reviewer who did not write the code | The review report with verdict | `cr:code-reviewer` agent (`cr:peer-review`), then `/qg:feature` or `/qg:bug` |
-| **Security review** | No high or critical findings; scanners ran (or are named as skipped) | The report, scanner summary, verdict | `sec:security-auditor` agent (`sec:appsec-review`) |
+| **Code review** | Verdict is not BLOCK (no Blocker) from a reviewer who did not write the code | The review report with verdict | `cr:code-reviewer` agent (`cr:peer-review`), then `/qg:feature` or `/qg:bug` |
+| **Security review** | Verdict is not BLOCK (no Blocker); scanners ran (or are named as skipped) | The report, scanner summary, verdict | `sec:security-auditor` agent (`sec:appsec-review`) |
 | **CI green** | The pipeline passes on the final commit | Link or status of the run | you |
 | **Docs updated** | README, API docs, CHANGELOG and runbooks match the behavior | The changed doc files | you |
 | **Release** | `checklists/release-checklist.md` and the pre-release security checklist are complete | The checked lists | you |

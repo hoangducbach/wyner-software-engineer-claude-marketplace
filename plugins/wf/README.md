@@ -13,3 +13,12 @@ Makes Claude work like a disciplined senior engineer, light by default.
 - `checklists/`: Definition of Ready, Definition of Done, release checklist.
 
 Works alone; uses `kb`, `cr`, `sec` and `qg` when installed. Needs `python3` and `git`.
+
+## Install
+
+```
+/plugin install wf --marketplace hoangducbach/wyner-software-engineer-claude-marketplace
+```
+
+Or, after `claude plugin marketplace add hoangducbach/wyner-software-engineer-claude-marketplace`:
+`claude plugin install wf@wyner`.

@@ -13,9 +13,9 @@ can be pasted into an issue. Drop empty sections.
 ```markdown
 ## Security review: <scope: PR, branch, paths, or design>
 
-**Verdict:** BLOCK | FIX BEFORE RELEASE | PASS
+**Verdict:** BLOCK | PASS WITH NOTES | PASS
 **Reviewer:** <independent agent | self-review>   **Date:** <YYYY-MM-DD>   **Depth:** <light | deep>
-**Findings:** critical <n>, high <n>, medium <n>, low <n>, info <n>
+**Findings:** Blocker <n>, Major <n>, Minor <n>, Question <n>
 
 ### Scope
 - **Reviewed:** <files, routes, configs, standards applied>
@@ -33,7 +33,7 @@ can be pasted into an issue. Drop empty sections.
 
 ### Findings
 
-#### SEC-1: <short title>   [HIGH]
+#### SEC-1: <short title>   [Blocker]
 - **Category:** <OWASP A01:2025 Broken Access Control | CWE-639>
 - **Location:** `path/to/file.ext:LINE`
 - **What:** <the flaw, in one or two sentences>
@@ -53,7 +53,7 @@ can be pasted into an issue. Drop empty sections.
 ## Finding fields
 
 - **ID:** `SEC-n`, stable within the report.
-- **Severity:** Critical, High, Medium, Low, Info (see the table in `SKILL.md`). In deep mode add a
+- **Severity:** Blocker, Major, Minor or Question (see the table in `SKILL.md`). In deep mode add a
   CVSS 3.1 or 4.0 vector if the team uses CVSS.
 - **Category:** OWASP Top 10:2025 id and, if useful, a CWE.
 - **Evidence:** enough that someone else can verify it in a minute. Never include a real secret value.
@@ -66,7 +66,7 @@ can be pasted into an issue. Drop empty sections.
 
 **Verdict:** BLOCK
 **Reviewer:** independent agent   **Depth:** light
-**Findings:** critical 0, high 1, medium 1, low 0, info 0
+**Findings:** Blocker 1, Major 1, Minor 0, Question 0
 
 ### Scope
 - **Reviewed:** documents/share.py, documents/routes.py, tests/; applied secure-coding, api-security, auth-session
@@ -82,7 +82,7 @@ can be pasted into an issue. Drop empty sections.
 
 ### Findings
 
-#### SEC-1: Any signed-in user can share any document   [HIGH]
+#### SEC-1: Any signed-in user can share any document   [Blocker]
 - **Category:** OWASP A01:2025 Broken Access Control (CWE-639)
 - **Location:** `documents/routes.py:57`
 - **What:** `share_document()` loads the document by id without checking that it belongs to the caller.
@@ -92,6 +92,6 @@ can be pasted into an issue. Drop empty sections.
 - **Test:** user B shares user A's document and gets 404; the share list for A is unchanged.
 - **Status:** open
 
-#### SEC-2: No rate limit on sharing   [MEDIUM]
+#### SEC-2: No rate limit on sharing   [Major]
 ...
 ```

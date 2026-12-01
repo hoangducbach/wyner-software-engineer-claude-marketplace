@@ -16,5 +16,7 @@
     "cwe",
     "adr",
     "atam"
-  ]
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

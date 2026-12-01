@@ -10,7 +10,7 @@ A bad one is vague, personal or unactionable.
 
 ## The shape of a good comment
 
-`[label] file:line. What is wrong. Why it matters (the failing input or the cost). Suggested fix.`
+`[Severity] file:line. What is wrong. Why it matters (the failing input or the cost). Suggested fix.`
 
 Keep it to what the author needs to act. If a principle backs it up, name it in a few words.
 
@@ -18,23 +18,23 @@ Keep it to what the author needs to act. If a principle backs it up, name it in 
 
 **Blocker**
 - ❌ "This is insecure."
-- ✅ `[blocker] orders/handler.py:42. get_order() loads by id only, so any signed-in user can read any order by changing the id in the URL. Scope the query by the caller: WHERE id = ? AND customer_id = ?, and add a test where user B requests user A's order (expect 404).`
+- ✅ `[Blocker] orders/handler.py:42. get_order() loads by id only, so any signed-in user can read any order by changing the id in the URL. Scope the query by the caller: WHERE id = ? AND customer_id = ?, and add a test where user B requests user A's order (expect 404).`
 
-**Should**
+**Major**
 - ❌ "This function is too long."
-- ✅ `[should] billing/charge.ts:15-110. charge() validates input, calls the gateway and formats the receipt in 95 lines, so the failure paths are hard to test. Extract validate() and formatReceipt(); the gateway call can then be tested with a fake.`
+- ✅ `[Major] billing/charge.ts:15-110. charge() validates input, calls the gateway and formats the receipt in 95 lines, so the failure paths are hard to test. Extract validate() and formatReceipt(); the gateway call can then be tested with a fake.`
 
-**Nit**
+**Minor**
 - ❌ "Ugly name, change it."
-- ✅ `[nit] utils.py:8. data is generic; pending_orders would say what it holds.`
+- ✅ `[Minor] utils.py:8. data is generic; pending_orders would say what it holds.`
 
 **Question**
 - ❌ "Why did you do it this way?"
-- ✅ `[question] queue/worker.rs:77. Is the unbounded channel intentional? If the producer outpaces the consumer, memory grows without limit. A bounded channel with back-pressure would avoid that.`
+- ✅ `[Question] queue/worker.rs:77. Is the unbounded channel intentional? If the producer outpaces the consumer, memory grows without limit. A bounded channel with back-pressure would avoid that.`
 
-**Praise**
+**Praise (note)**
 - ❌ "Nice!"
-- ✅ `[praise] clock.ts. Putting time behind an interface makes the expiry test deterministic. Good pattern for the other services.`
+- ✅ `[Praise] clock.ts. Putting time behind an interface makes the expiry test deterministic. Good pattern for the other services.`
 
 ## Phrases to avoid
 
@@ -45,7 +45,7 @@ Keep it to what the author needs to act. If a principle backs it up, name it in 
 | "I would never do this" | The cost, and an alternative |
 | "Just ..." | The concrete change |
 | "Fix this" | What to change and why |
-| "This might be a problem" | Either show the scenario, or ask a `question` |
+| "This might be a problem" | Either show the scenario, or ask a Question |
 
 ## Tone
 

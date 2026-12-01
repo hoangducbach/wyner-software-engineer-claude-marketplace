@@ -25,10 +25,10 @@ alone; together they hand work to each other.
 |---|---|---|
 | **`wf`** — workflow | Every session: depth rule, non-negotiables, principles, skill map, detected stack. Skills: `dev-workflow` (classify → lightest safe path → gates with evidence), `implement-feature` (test-first). Checklists: DoR, DoD, release | `/wf:dev-workflow`, or just ask; it triggers on "build / fix / ship …" |
 | **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg:feature`, `/qg:bug`, `/qg:decide` |
-| **`cr`** — code review | `peer-review` (blocker / should / nit, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
+| **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
 | **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `/kb:init` copies the rules into a project | Loads by itself when relevant; `/kb:init` once per repo |
-| **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; formatter after edits | Always on once installed |
+| **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
 
 Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
 "how should this be done here" while coding → `wf:implement-feature` builds test-first →
@@ -46,7 +46,7 @@ The plugins package the `workflow/` setup from
 | `skills/peer-review`, `skills/pr-review-message`, `standards/code-review.md` | `cr` |
 | `skills/appsec-review`, `security/`, `scripts/run_scanners.sh` | `sec` |
 | `rules/core`, `rules/languages`, `standards/` (rest), `templates/` | `kb` (`code`, `design`, `ops`) |
-| `hooks/` (except session start), `scripts/check_commit_msg.py` | `guard` |
+| `hooks/` (except session start), `scripts/check_commit_msg.py` | `guard` (plus new `pr_text_check.py`, `scripts/ai_marks.py`) |
 | `settings.json` permission deny rules | `plugins/guard/settings.recommended.json` (plugins cannot set permissions; copy it) |
 | `.claude/skills/qg/` | `qg` (split into `qg:feature`, `qg:bug`, `qg:decide`) |
 
@@ -67,6 +67,16 @@ want it.
   language). Example: `plugins/qg/examples/qg.yml`.
 - `.claude/rules/wyner/` — written by `/kb:init`.
 - Project facts (build commands, domain terms) stay in the project's own `CLAUDE.md`.
+
+## One severity scale
+
+Every review (`cr:peer-review`, `cr:pr-review-message`, `sec:appsec-review`, `qg:feature`,
+`qg:bug`) rates findings **Blocker / Major / Minor** (+ Question) and ends with **BLOCK / PASS WITH
+NOTES / PASS**. Definitions: `plugins/cr/skills/peer-review/references/severity-levels.md`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Develop
 

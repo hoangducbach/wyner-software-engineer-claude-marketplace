@@ -6,7 +6,7 @@ and `qg:*`. Read this when a label is in doubt or when explaining a label to an 
 
 ## Contents
 - Standards used
-- One severity scale, four vocabularies
+- One severity scale
 - Comment format
 - Size and pace
 
@@ -23,25 +23,37 @@ and `qg:*`. Read this when a label is in doubt or when explaining a label to an 
 | Language style | Google style guides (`kb:code`) | Style findings only when no project linter decides it |
 | Commits and PRs | Conventional Commits 1.0, SemVer 2.0, Keep a Changelog 1.1 | PR title, breaking changes, CHANGELOG |
 
-## One severity scale, four vocabularies
+## One severity scale
 
-| Level | `cr:peer-review` | `cr:pr-review-message` | `qg:feature`, `qg:bug` | `sec:appsec-review` | Conventional Comments | Blocks merge |
-|---|---|---|---|---|---|---|
-| 1 | blocker | bug | Blocker | Critical, High | `issue (blocking)` | Yes |
-| 2 | should | suggestion | Major | Medium | `suggestion (blocking)` or `issue (non-blocking)` | Usually; author may argue with reasons |
-| 3 | nit | nit | Minor | Low, Info | `nitpick (non-blocking)` | No |
-| — | question | (say "not verified" in the line) | ❓ Unclear | Observation | `question` | Until answered |
+Every wyner review (`cr:peer-review`, `cr:pr-review-message`, `sec:appsec-review`, `qg:feature`,
+`qg:bug`) uses the same severities and verdicts. Definitions and examples: `severity-levels.md`.
 
-Rules that hold in every vocabulary:
-- Level 1 needs a concrete failing scenario: the input or state that breaks it. Without one it is level 2 or a question.
-- A rule this workflow treats as non-negotiable (secrets in code, swallowed errors, weakened tests, missing authorization) is level 1 however small the diff.
+| Severity | Blocks merge | Conventional Comments | Security tools (CVSS, scanners) |
+|---|---|---|---|
+| **Blocker** | Yes | `issue (blocking)` | Critical, High |
+| **Major** | Usually; author may argue with reasons | `suggestion (blocking)` or `issue (non-blocking)` | Medium |
+| **Minor** | No | `nitpick (non-blocking)` | Low, Informational |
+| **Question** | Until answered | `question` | Needs triage |
+
+| Verdict | When | GitHub review state |
+|---|---|---|
+| **BLOCK** | Any Blocker | Request changes |
+| **PASS WITH NOTES** | A Major, or an open Question that could be a Blocker | Comment |
+| **PASS** | Only Minor, or nothing | Approve |
+
+The right-hand columns are for reading other tools' output, not for writing findings: a
+scanner's "High" becomes a Blocker only once it is reachable from this change.
+
+Rules that hold in every review:
+- A Blocker needs a concrete failing scenario: the input or state that breaks it. Without one it is Major or a Question.
+- A rule this workflow treats as non-negotiable (secrets in code, swallowed errors, weakened tests, missing authorization, AI attribution in commits) is a Blocker however small the diff.
 - Formatting that a tool decides is never a finding; run the tool instead.
-- One finding per point, filed under one label, never repeated across sections.
+- One finding per point, under one severity, never repeated across sections.
 
 ## Comment format
 
 ```
-<label> (<blocking|non-blocking>): <what is wrong and why it matters>
+[<Blocker|Major|Minor|Question>] <what is wrong and why it matters>
 <path>:<line> — <concrete fix or the question to answer>
 ```
 

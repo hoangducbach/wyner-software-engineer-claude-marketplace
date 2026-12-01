@@ -1,8 +1,8 @@
 {
   "name": "guard",
   "displayName": "Guard hooks",
-  "version": "1.1.0",
-  "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages and reject every AI attribution mark, and run the project's formatter after edits.",
+  "version": "1.2.0",
+  "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages, reject every AI attribution mark in commits and pull requests, and run the project's formatter after edits.",
   "author": {
     "name": "wyner (hoangducbach)",
     "url": "https://github.com/hoangducbach"
@@ -14,5 +14,7 @@
     "safety",
     "secrets",
     "guardrails"
-  ]
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

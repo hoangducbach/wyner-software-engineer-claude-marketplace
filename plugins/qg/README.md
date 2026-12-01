@@ -18,6 +18,15 @@ Three skills, one shared engine. Advisory only: it never edits code or runs buil
 The front session parses and asks at most one question; grading runs in a subagent
 (sonnet for quick/standard, opus for strict/decide).
 
+## Install
+
+```
+/plugin install qg --marketplace hoangducbach/wyner-software-engineer-claude-marketplace
+```
+
+Or, after `claude plugin marketplace add hoangducbach/wyner-software-engineer-claude-marketplace`:
+`claude plugin install qg@wyner`.
+
 ## Configure per repository
 
 Defaults live in `config.yml` at the plugin root. Put only the keys you change in `.claude/qg.yml` at the

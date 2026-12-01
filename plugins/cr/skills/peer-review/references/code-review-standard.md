@@ -33,10 +33,10 @@ Every comment carries a label, so the author knows what blocks the merge:
 
 | Label | Meaning | Blocks merge? |
 |---|---|---|
-| **blocker** | Bug, security issue, data loss risk, broken contract, missing tests for new behavior | Yes |
-| **should** | Clear improvement to design, readability or robustness; fix now or file an issue | Usually; the author can push back with reasons |
-| **nit** | Minor preference or polish | No |
-| **question** | You don't understand something; the answer may lead to a change | Until answered |
+| **Blocker** | Bug, security issue, data loss risk, broken contract, missing tests for new behavior | Yes |
+| **Major** | Clear improvement to design, readability or robustness; fix now or file an issue | Usually; the author can push back with reasons |
+| **Minor** | Polish the author would change | No |
+| **Question** | You don't understand something; the answer may lead to a change | Until answered |
 | **praise** | Something done well, worth repeating | No |
 
 Examples and comment templates are in `skills/peer-review/references/`.
@@ -46,7 +46,7 @@ Examples and comment templates are in `skills/peer-review/references/`.
 - Comment on the code, never the person: "This loop re-reads the file each time", not "you
   wrote a slow loop".
 - Explain *why*, and suggest a concrete fix or alternative.
-- Distinguish facts and principles from personal preference. Preferences are nits at most.
+- Distinguish facts and principles from personal preference. Preferences are Minor at most.
 - If the code needs explaining in review, ask for it to be clearer in the code itself (better
   names, a comment), not only in the review thread.
 
@@ -70,7 +70,7 @@ judges what the code does rather than what the author meant.
 ## Verify
 
 The output of a review is a list of labelled findings with `file:line`, plus a verdict:
-**approve**, **approve with comments**, or **request changes** (any blocker). The format is in
+**PASS**, **PASS WITH NOTES**, or **BLOCK** (any Blocker); on GitHub: approve, comment, request changes. The format is in
 `skills/peer-review/references/review-output-template.md`.
 
 ## Sources

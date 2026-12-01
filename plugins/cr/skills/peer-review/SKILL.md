@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: Senior code review of a diff, branch, set of files or local change against the project's conventions and this workflow's rules, producing findings labelled blocker, should or nit, each with file and line, a reason, a suggested fix and a final verdict. Use when asked to review, check, critique or "look over" code, to self-review before opening a PR, or right after finishing a change that someone else will merge. Not for security audits or threat models (use sec:appsec-review), not for writing the fix (a review only reports; the author changes the code), and not for drafting the paste-ready message on a GitHub PR checked against a ticket's acceptance criteria (use cr:pr-review-message).
+description: Senior code review of a diff, branch, set of files or local change against the project's conventions and this workflow's rules, producing findings with a Blocker, Major or Minor severity, each with file and line, a reason, a suggested fix, and a BLOCK, PASS WITH NOTES or PASS verdict. Use when asked to review, check, critique or "look over" code, to self-review before opening a PR, or right after finishing a change that someone else will merge. Not for security audits or threat models (use sec:appsec-review), not for writing the fix (a review only reports; the author changes the code), and not for drafting the paste-ready message on a GitHub PR checked against a ticket's acceptance criteria (use cr:pr-review-message).
 compatibility: Claude Code with the wyner cr plugin. Uses the kb and sec plugins when installed. Needs git and python3. Read-only, it never edits the code under review.
 metadata:
   author: wyner
@@ -22,7 +22,7 @@ hurt the people who maintain it next.
 - The language rule for the files in the diff (`languages/<lang>.md` in skill `kb:code`). It usually loads on its own when you read the file.
 - `testing.md` (skill `kb:code`) if the diff has tests or should have.
 - `security-review-checklist.md` (skill `sec:secure-coding`) for the quick security pass. A deep security review is `sec:appsec-review`.
-- `references/severity-levels.md` before assigning a label, `references/review-standards.md` for the standards behind the labels and how they map to `qg:*` and `sec:appsec-review`, `references/review-checklist.md` in deep mode, `references/comment-examples.md` when unsure how to word a finding, and `references/review-output-template.md` for the report shape.
+- `references/severity-levels.md` before assigning a severity or verdict, `references/review-standards.md` for the standards behind the scale, `references/review-checklist.md` in deep mode, `references/comment-examples.md` when unsure how to word a finding, and `references/review-output-template.md` for the report shape.
 
 ## Depth
 
@@ -30,7 +30,7 @@ Default to **light**: the user wants the important problems, not an audit.
 
 | | Light (default) | Deep (asked for, or a large or risky change) |
 |---|---|---|
-| Findings | Blockers and shoulds only, most important first, about 7 at most; nits only if asked | Everything, including nits, grouped by file |
+| Findings | Blocker and Major only, most important first, about 7 at most; Minor only if asked | Everything, including Minor, grouped by file |
 | Checks | The project's lint, types and tests, if they run in under a couple of minutes | Plus the full checklist in `references/review-checklist.md` |
 | Who reviews | You | A fresh `cr:code-reviewer` agent given the diff and acceptance criteria |
 | Security | Quick pass using the checklist; recommend `sec:appsec-review` when the change touches auth, input, data, dependencies or infra | Same, and run it if asked |
@@ -58,32 +58,32 @@ Default to **light**: the user wants the important problems, not an audit.
    naming, comments, style, docs. Spend your attention on the top of the list; don't comment on
    formatting a tool would fix.
 7. **Write findings** with `references/review-output-template.md`. Each one has a label, `file:line`,
-   what is wrong and why it matters, and a concrete fix. A blocker needs a failing scenario: the
-   input or state that breaks it. Something you suspect but cannot show is a `question`.
-8. **Give a verdict**: `approve`, `approve with comments`, or `request changes` (any blocker).
+   what is wrong and why it matters, and a concrete fix. A Blocker needs a failing scenario: the
+   input or state that breaks it. Something you suspect but cannot show is a Question.
+8. **Give a verdict** by the rule in `references/severity-levels.md`: `BLOCK` (any Blocker), `PASS WITH NOTES` (a Major, or a Question that could be a Blocker), or `PASS`.
 
 ## Rules of the road
 
 - Review only. Don't edit, reformat or "quickly fix" the code under review. The author owns the change, and a reviewer who edits stops being independent.
 - Comment on the code, not the person. Explain why, and suggest a fix.
-- Separate facts and principles from preference. Preferences are nits at most.
-- If the diff touches something the rules forbid (swallowed errors, hard-coded secrets, tests weakened to pass), that is a blocker regardless of how small it is.
+- Separate facts and principles from preference. Preferences are Minor at most.
+- If the diff touches something the rules forbid (swallowed errors, hard-coded secrets, tests weakened to pass), that is a Blocker regardless of how small it is.
 - Praise something only when it's specific and worth repeating.
 
 ## Quality gate
 
-Before reporting, check: every changed file was read; every blocker has a failing scenario; the
-verdict matches the labels (any blocker means `request changes`); the commands you ran, and the
+Before reporting, check: every changed file was read; every Blocker has a failing scenario; the
+verdict matches the severities (any Blocker means `BLOCK`); the commands you ran, and the
 ones you couldn't, are named.
 
 ## Examples
 
 **Light.** User: "review my changes." Scope: branch vs `main`, 140 lines. Run lint and tests (pass).
-Findings: one blocker (the new `/orders/{id}` handler never checks the order belongs to the caller),
-one should (the retry loop swallows the final exception), no nits listed. Verdict: request changes.
+Findings: one Blocker (the new `/orders/{id}` handler never checks the order belongs to the caller),
+one Major (the retry loop swallows the final exception), no Minor listed. Verdict: BLOCK.
 
 **Deep.** User: "do a thorough review of PR 482 before I merge." Fetch the diff, read the linked issue,
-spawn `cr:code-reviewer` with the diff and acceptance criteria, collect findings including nits, note
+spawn `cr:code-reviewer` with the diff and acceptance criteria, collect findings including Minor, note
 that the PR adds a dependency and a new upload endpoint and recommend `sec:appsec-review`, deliver the
 full report.
 
@@ -92,4 +92,4 @@ full report.
 - **No base branch found.** Ask which branch to compare against, or review the staged and unstaged changes.
 - **The diff is huge or generated.** Say so, review the hand-written parts and the design, and ask for a split. Don't pretend to have read generated files.
 - **Tests can't run here** (missing services, secrets). Say so, and review the tests by reading them.
-- **You disagree with the project's established pattern.** Follow the pattern; mention the concern as a `nit` or a note, not a blocker.
+- **You disagree with the project's established pattern.** Follow the pattern; mention the concern as a Minor or a note, not a Blocker.

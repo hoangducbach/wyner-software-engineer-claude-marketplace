@@ -14,56 +14,18 @@ Exit codes: 0 valid, 1 invalid (reasons on stderr), 2 usage error.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ai_marks import ai_marks  # noqa: E402
 
 TYPES = ("feat", "fix", "perf", "refactor", "test", "docs", "build", "ci", "chore", "style", "revert")
 HEADER_RE = re.compile(r"^(?P<type>[a-z]+)(?:\((?P<scope>[^()\s][^()]*)\))?(?P<bang>!)?: (?P<subject>.+)$")
 MAX_HEADER = 72
 # Git-generated messages that are legitimately not conventional.
 AUTO_PREFIXES = ("Merge ", "Revert \"", "fixup! ", "squash! ", "amend! ")
-# Commits carry their human author only: no co-author trailers and no AI attribution of any kind.
-AI_NAMES = (r"(?:claude(?:\s+code)?|anthropic|chat\s?gpt|gpt-?\d[\w.-]*|openai|o\d-(?:mini|pro)|copilot|"
-            r"gemini|codex|cursor(?:\s+agent)?|windsurf|codeium|aider|devin|tabnine|amazon\s+q|codewhisperer|"
-            r"jules|cline|roo\s?code|qwen|deepseek|llama|mistral|grok|llm|(?:an?\s+)?ai(?:\s+(?:assistant|agent|model|tool))?)")
-AI_MARKS = [
-    # Any co-author trailer, whoever it names.
-    ("Co-authored-by trailer", re.compile(r"^\s*co-?authored-?by\s*:", re.I)),
-    # Trailers that exist only to credit a tool or carry an AI session.
-    ("AI trailer", re.compile(r"^\s*(?:generated|assisted|created|written|made|produced|powered|drafted)-(?:by|with|using)\s*:", re.I)),
-    ("AI trailer", re.compile(r"^\s*(?:ai|llm|claude|anthropic|openai|copilot|cursor|codex|gemini)(?:-[\w-]+)?\s*:", re.I)),
-    # Person trailers that name an AI or an AI vendor address.
-    ("AI named in a trailer", re.compile(
-        r"^\s*(?:signed-off|reviewed|acked|tested|helped|suggested|reported|authored|co-developed)-by\s*:.*\b" + AI_NAMES + r"\b", re.I)),
-    # Attribution sentences anywhere in the message.
-    ("AI attribution", re.compile(
-        r"\b(?:generated|created|written|authored|drafted|produced|made|built|co-?written|assisted|powered|"
-        r"implemented|coded|done)\s+(?:\w+\s+){0,2}(?:with|by|using|via|through|in)\s+(?:the\s+)?(?:help\s+of\s+)?" + AI_NAMES + r"\b", re.I)),
-    ("AI attribution", re.compile(r"\b(?:with|thanks\s+to)\s+(?:the\s+)?help\s+(?:of|from)\s+" + AI_NAMES + r"\b", re.I)),
-    ("AI attribution", re.compile(r"\b" + AI_NAMES + r"[- ](?:generated|assisted|authored|written)\b", re.I)),
-    # Robot emoji and AI tool links or bot addresses.
-    ("robot emoji", re.compile("[\U0001F916]")),
-    ("AI session or product link", re.compile(
-        r"(?:claude\.ai|claude\.com|anthropic\.com|chatgpt\.com|chat\.openai\.com|openai\.com|cursor\.(?:com|sh)|"
-        r"codeium\.com|windsurf\.com|aider\.chat|devin\.ai|gemini\.google\.com)", re.I)),
-    ("AI bot e-mail", re.compile(
-        r"[\w.+-]*@(?:anthropic\.com|openai\.com|cursor\.(?:com|sh))|copilot[\w.+-]*@users\.noreply\.github\.com|"
-        r"\b(?:claude|copilot|cursor|codex|devin)(?:\[bot\])?@", re.I)),
-]
-
-
-def ai_marks(lines: list[str]) -> list[str]:
-    """Return one problem per line that carries an AI attribution mark."""
-    found = []
-    for number, line in enumerate(lines, 1):
-        for label, pattern in AI_MARKS:
-            if pattern.search(line):
-                found.append(f"line {number}: remove the {label} ({line.strip()[:80]!r}); "
-                             "commits carry their human author only, with no AI attribution")
-                break
-    return found
-
-
 def validate(message: str, ai_only: bool = False) -> list[str]:
     problems: list[str] = []
     lines = message.splitlines()
