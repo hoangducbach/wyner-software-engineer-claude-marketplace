@@ -1,6 +1,6 @@
 ---
 name: ops
-description: Wyner delivery and operations knowledge plus document templates. CI/CD, Docker and IaC rules, logging, metrics and tracing, dependency policy and licenses, git workflow (branches, Conventional Commits, PR size, SemVer, CHANGELOG), documentation standards, and templates for PR, ADR, design doc, README, runbook, postmortem, bug report and CHANGELOG. Use when writing a commit message or PR, adding a dependency, changing CI, a Dockerfile or Terraform, adding logs or metrics, or writing any of those documents. Not for code style (use kb:code) or security controls (use sec:secure-coding).
+description: Wyner delivery and operations knowledge plus document templates. CI/CD, Docker and IaC rules, logging, metrics and tracing, dependency policy and licenses, git workflow (branches, Conventional Commits, PR size, SemVer, CHANGELOG), documentation standards, a concise writing style (BLUF, plain language, Vale), and templates for PR, ADR, design doc, README, runbook, postmortem, bug report and CHANGELOG. Use when writing a commit message or PR, adding a dependency, changing CI, a Dockerfile or Terraform, adding logs or metrics, or writing any of those documents, or any text meant to be short and clear. Not for code style (use kb:code) or security controls (use sec:secure-coding).
 metadata:
   author: wyner
   version: 1.0.0
@@ -17,6 +17,7 @@ A lookup, not a procedure. Read only what the task needs. Files are in `${CLAUDE
 | Adding or upgrading a dependency, licenses, pinning | `references/dependencies.md` |
 | Branches, commit messages, PR size and description, SemVer, tags | `references/git-workflow.md` |
 | README, API docs, code comments, ADRs, docs-as-code | `references/documentation.md` |
+| How to write anything short and clear (BLUF, sentence length, words to cut, Diátaxis, Vale) | `references/writing-style.md` |
 
 | Document | Template |
 |---|---|

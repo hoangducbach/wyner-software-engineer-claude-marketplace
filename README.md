@@ -27,7 +27,7 @@ alone; together they hand work to each other.
 | **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg:feature`, `/qg:bug`, `/qg:decide` |
 | **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
-| **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `kb:init` copies the rules into a project | Loads by itself when relevant; `kb:init` runs by itself in a repo without the rules |
+| **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, writing style + Vale, templates). `kb:init` copies the rules into a project | Loads by itself when relevant; `kb:init` runs by itself in a repo without the rules |
 | **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
 
 Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
@@ -65,7 +65,7 @@ want it.
 
 - `.claude/qg.yml` — Quality Gate overrides (base branch, constraints for `decide`, privacy law,
   language). Example: `plugins/qg/examples/qg.yml`.
-- `.claude/rules/wyner/` — written by `kb:init`.
+- `.claude/rules/wyner/`, `.vale/styles/Wyner/`, `.vale.ini` — written by `kb:init`.
 - Project facts (build commands, domain terms) stay in the project's own `CLAUDE.md`.
 
 ## What runs by itself

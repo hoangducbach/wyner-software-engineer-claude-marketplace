@@ -44,7 +44,7 @@ that is what the author needs to act on. Drop sections that are empty.
 - The verdict follows the severities (`severity-levels.md`): any Blocker means `BLOCK`; no Blocker
   but a Major or an open Question means `PASS WITH NOTES`; otherwise `PASS`.
 - Counts in the headings match the list.
-- Don't restate the diff. Don't pad with praise.
+- Don't restate the diff. Don't pad with praise. Write by `writing-style.md` in `kb:ops`.
 - Say what you did not review (generated files, files you could not read) so the author knows
   where the review stops.
 

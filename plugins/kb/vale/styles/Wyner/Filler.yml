@@ -1,0 +1,19 @@
+extends: existence
+message: "Cut '%s': it adds no meaning."
+link: https://developers.google.com/style/tone
+level: warning
+ignorecase: true
+tokens:
+  - simply
+  - just
+  - easily
+  - obviously
+  - basically
+  - actually
+  - really
+  - very
+  - quite
+  - please
+  - note that
+  - it is important to note
+  - keep in mind that

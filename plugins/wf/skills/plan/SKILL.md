@@ -63,6 +63,8 @@ Details, examples and the AC-or-DoD table: `references/acceptance-criteria.md`.
 
 ## Rules of the road
 
+- Write the plan by `writing-style.md` in `kb:ops`: short lines, no filler, one result per AC.
+
 - No solution words in the goal or the ACs (table, endpoint name, class, library) unless the
   issue is itself about that interface, such as a public API contract.
 - Numbers only when this issue sets them (a time limit, a size); otherwise leave them to the DoD

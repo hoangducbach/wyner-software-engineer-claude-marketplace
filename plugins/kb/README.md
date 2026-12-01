@@ -8,7 +8,7 @@ question needs, so nothing is loaded up front.
 |---|---|
 | `kb:code` | Principles (KISS, YAGNI, DRY, SOLID), naming, code structure, error handling, testing, Python / TypeScript / Rust style from the Google style guides |
 | `kb:design` | Architecture, design patterns, cloud design patterns, Well-Architected review, API design, database and migrations, performance |
-| `kb:ops` | CI/CD, Docker, IaC, logging and observability, dependencies, git workflow, documentation, and templates (PR, ADR, design doc, README, runbook, postmortem, bug report, CHANGELOG) |
+| `kb:ops` | CI/CD, Docker, IaC, logging and observability, dependencies, git workflow, documentation, the writing style (BLUF, plain language, Vale), and templates (PR, ADR, design doc, README, runbook, postmortem, bug report, CHANGELOG) |
 | `kb:init` | Runs on its own when a project has no `.claude/rules/wyner/` (or on request, `/kb:init`): copies the rules into the project's `.claude/rules/wyner/` so they load automatically, the language and topic rules only for matching files |
 
 Every file starts with the precedence note: the project's own tooling and the surrounding

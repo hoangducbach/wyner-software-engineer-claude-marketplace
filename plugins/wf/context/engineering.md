@@ -53,6 +53,13 @@ surrounding code win over every default here.
 Load only the skill the task needs. A skill that is not installed: use the project's conventions
 and say so.
 
+## Writing
+
+Everything written for people (plans, reviews, PRs, commits, docs, replies) follows
+`writing-style.md` in `kb:ops`: answer first; one idea per sentence, at most 20–25 words; active
+voice; lists and tables over paragraphs; concrete numbers and names; say it once; no filler, no
+hedging, no praise padding.
+
 ## Done means
 
 Acceptance criteria covered by tests (a bug gets a regression test); format, lint, type check and

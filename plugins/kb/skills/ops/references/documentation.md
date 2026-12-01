@@ -53,6 +53,8 @@ how to deploy; architecture overview (one diagram); where to get help or report 
 
 ## Writing style
 
+The full rules, words to cut and the Vale setup are in `skills/ops/references/writing-style.md`.
+
 - Lead with the answer. Use short sentences, active voice, and second person ("Run `make test`").
 - Copy-pasteable commands in fenced code blocks, with the language set.
 - Descriptive link text ("see the deploy runbook"), never "click here".
