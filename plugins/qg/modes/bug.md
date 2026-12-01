@@ -1,4 +1,4 @@
-# Quality Gate — Bug fix (`/qg bug`)
+# Quality Gate — Bug fix (`/qg:bug`)
 
 Read `<QG_DIR>/modes/feature.md` and follow that procedure EXACTLY with `MODE=bug`.
 Arguments: `ARGS` from the router. Only these differences apply:

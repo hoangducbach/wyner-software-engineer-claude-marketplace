@@ -1,10 +1,10 @@
-# Quality Gate — Feature (`/qg feature`)
+# Quality Gate — Feature (`/qg:feature`)
 
 Single job: grade the current diff on a fixed scale and return one verdict.
 Do NOT edit code. Do NOT write tests. Do NOT run builds/tests. Do NOT explain theory.
 
-Arguments: the `ARGS` passed by the router (`<QG_DIR>/SKILL.md`), i.e. everything after the mode word.
-If invoked from `/qg bug` then `MODE=bug`, otherwise `MODE=feature`.
+Arguments: the `ARGS` passed by the router (`<QG_DIR>/router.md`, started by `/qg:feature` or `/qg:bug`).
+If invoked from `/qg:bug` then `MODE=bug`, otherwise `MODE=feature`.
 `<QG_DIR>` is the absolute path the router passed as `QG_DIR=`.
 
 ---
@@ -54,7 +54,7 @@ Group codes: **F** Functional · **S** Security · **R** Reliability · **P** Pe
 
 ### Level
 
-The router (`SKILL.md`) sets the level in ARGS and has already asked the developer. Never ask. Level missing → propose one and use it:
+The router (`<QG_DIR>/router.md`) sets the level in ARGS and has already asked the developer. Never ask. Level missing → propose one and use it:
 
 - B or C → **standard** (**strict** if C involves money/payments)
 - A, D or G → **standard**

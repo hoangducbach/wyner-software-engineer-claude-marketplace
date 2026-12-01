@@ -2,12 +2,14 @@
 """PreToolUse hook (Bash): require Conventional Commit messages on `git commit`.
 
 Reads the message from -m / --message (several are joined as paragraphs), -F/--file, or a
-`$(cat <<'EOF' ...)` heredoc, and validates it with scripts/check_commit_msg.py, so
+`$(cat <<'EOF' ...)` heredoc, and validates it with scripts/check_commit_msg.py (Conventional
+Commits plus a ban on every AI attribution mark, including --trailer values), so
 the rules live in one place. When the message can't be determined (editor, amend without -m)
 the commit is allowed.
 
 Projects that don't use Conventional Commits can turn this off with the environment variable
-WORKFLOW_COMMIT_LINT=off (set it in the project's settings.json "env" block).
+WORKFLOW_COMMIT_LINT=off (set it in the project's settings.json "env" block). That turns off the
+format check only: the AI attribution ban always applies.
 """
 from __future__ import annotations
 
@@ -60,8 +62,8 @@ def message_from(args, cwd, raw_command):
 
 def main():
     with fail_closed(HOOK):
-        if os.environ.get("WORKFLOW_COMMIT_LINT", "").lower() in ("off", "0", "false"):
-            return
+        # Turning the Conventional Commit lint off never turns off the AI attribution check.
+        ai_only = os.environ.get("WORKFLOW_COMMIT_LINT", "").lower() in ("off", "0", "false")
         event = read_event()
         if event.get("tool_name") != "Bash":
             return
@@ -74,19 +76,21 @@ def main():
             sub, args, _ = git_subcommand(words)
             if sub != "commit":
                 continue
-            # `git commit --trailer "Co-authored-by: ..."` never appears in the message text.
-            if any("co-authored-by" in a.lower() for a in args if a.lower().startswith("--trailer")) or any(
-                prev.lower() == "--trailer" and "co-authored-by" in a.lower() for prev, a in zip(args, args[1:])
-            ):
-                block(HOOK, "commits must not carry a Co-authored-by trailer", "Remove the --trailer option.")
-            message = message_from(args, cwd, command)
-            if not message:
+            # `git commit --trailer "..."` never appears in the message text, so check trailers too.
+            trailers = [a.split("=", 1)[1] for a in args if a.startswith("--trailer=")]
+            trailers += [a for prev, a in zip(args, args[1:]) if prev == "--trailer"]
+            message = message_from(args, cwd, command) or ""
+            text = "\n\n".join([message] + trailers).strip()
+            if not text:
                 return
+            flags = ["--ai-only"] if ai_only or not message else []
             result = subprocess.run(
-                [sys.executable, str(VALIDATOR), "-"], input=message, capture_output=True, text=True, timeout=20
+                [sys.executable, str(VALIDATOR), *flags, "-"], input=text, capture_output=True, text=True, timeout=20
             )
             if result.returncode == 1:
-                block(HOOK, "commit message is not a Conventional Commit", result.stderr.strip())
+                reason = ("commit carries AI attribution" if "AI" in result.stderr or "Co-authored" in result.stderr
+                          or "robot" in result.stderr else "commit message is not a Conventional Commit")
+                block(HOOK, reason, result.stderr.strip())
             return
 
 

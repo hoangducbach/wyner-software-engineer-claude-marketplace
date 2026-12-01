@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** <YYYY-MM-DD>
 - **Deciders:** <names or roles>
-- **Source:** `/qg decide` (profile <profile>, datum <X>, confidence <High|Medium|Low>)
+- **Source:** `/qg:decide` (profile <profile>, datum <X>, confidence <High|Medium|Low>)
 
 ## Context
 

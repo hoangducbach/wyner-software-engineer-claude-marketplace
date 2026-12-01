@@ -17,11 +17,11 @@ New behavior. The path is longest here, so this is where scaling matters most.
 | Phase | Light | Deep | Use |
 |---|---|---|---|
 | Ready | Restate the goal and acceptance criteria in two or three lines | Full user stories, Given/When/Then, edge cases, NFRs, DoR checklist | you; `checklists/definition-of-ready.md` |
-| Design | Skip, unless the change adds a component, an API or a data model | Design doc, ADR for hard-to-reverse decisions, API contract first | `kb:design` (`architecture.md`, `templates/design-doc.md`, `templates/adr.md` in `kb:ops`); `/qg decide` to pick between options |
+| Design | Skip, unless the change adds a component, an API or a data model | Design doc, ADR for hard-to-reverse decisions, API contract first | `kb:design` (`architecture.md`, `templates/design-doc.md`, `templates/adr.md` in `kb:ops`); `/qg:decide` to pick between options |
 | Plan | Skip | Vertical slices with order and estimates | you; `git-workflow.md` in `kb:ops` for slice size |
 | Build | Test first, implement, refactor | Same, one slice at a time, small commits | `wf:implement-feature` |
 | Verify | Project's format, lint, type check, tests | Plus integration and e2e where they exist | `testing.md` in `kb:code` |
-| Review | Self-check against DoD items that fit | Independent peer-review; appsec-review if it touches auth, input, data, dependencies or infra; then the gate verdict | `cr:peer-review` in `cr:code-reviewer`, `sec:appsec-review` in `sec:security-auditor`, `/qg feature` |
+| Review | Self-check against DoD items that fit | Independent peer-review; appsec-review if it touches auth, input, data, dependencies or infra; then the gate verdict | `cr:peer-review` in `cr:code-reviewer`, `sec:appsec-review` in `sec:security-auditor`, `/qg:feature` |
 | Ship | Only if asked: Conventional Commit, PR from template | Plus CHANGELOG, docs, CI green | `git-workflow.md`, `documentation.md`, `templates/pr.md` in `kb:ops` |
 
 Threat model is required (any depth) for a new service, an auth change, new external input, or
@@ -37,7 +37,7 @@ The cause may be unknown, so understanding comes before changing code.
 3. **Failing test first.** A regression test that fails for the reported reason.
 4. **Minimal fix.** Smallest change that makes the test pass. Resist drive-by cleanups.
 5. **Verify.** Full test suite and linter; confirm the original reproduction is fixed.
-6. **Review.** Light: self-check. Deep: peer-review, and appsec-review if the bug was a security issue (then also check for the same pattern elsewhere). Then `/qg bug` for the merge verdict.
+6. **Review.** Light: self-check. Deep: peer-review, and appsec-review if the bug was a security issue (then also check for the same pattern elsewhere). Then `/qg:bug` for the merge verdict.
 7. **Prevent (deep).** Note why it wasn't caught and add the missing test, check or alert.
 
 ## Refactor

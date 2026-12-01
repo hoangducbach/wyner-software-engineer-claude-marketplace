@@ -62,7 +62,7 @@ Follow Anthropic's guide to building skills and these conventions:
 - `metadata` holds `author: wyner` and `version`.
 - Body under 500 lines; detail goes to `references/`. Say when to read each reference file.
   Anything that must be right every time belongs in a script, not prose.
-- A skill with side effects or a fixed procedure the user starts (`/qg`, `/kb:init`) sets
+- A skill with side effects or a fixed procedure the user starts (`/qg:feature`, `/kb:init`) sets
   `disable-model-invocation: true`.
 
 ## Versioning

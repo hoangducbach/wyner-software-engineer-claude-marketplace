@@ -1,5 +1,5 @@
 # Example .claude/qg.yml for a repository. Copy it to <repo>/.claude/qg.yml and keep only the
-# keys you change; every other key keeps the plugin default (skills/qg/config.yml).
+# keys you change; every other key keeps the plugin default (config.yml at the qg plugin root).
 # These constraints come from a project with an AGENTS.md that sets operator-authority rules.
 
 base_branch: origin/main

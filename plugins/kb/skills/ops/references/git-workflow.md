@@ -25,10 +25,13 @@ Rules from the spec are summarized in the next section. Lint with
   reviewers can verify that the refactor changed nothing.
 - **Every commit builds and passes tests**, so `git bisect` works.
 - **No secrets, generated files or unrelated formatting churn.**
-- **No co-author lines, ever.** Don't add `Co-authored-by` (or `Co-Authored-By`) trailers to any
-  commit, including ones an agent helped write. Each commit has one author, and the history
-  should show who owns the change. This overrides any default attribution text a tool offers.
-  `scripts/check_commit_msg.py` (plugin `guard`) and the `commit_msg_check` hook reject it.
+- **No AI attribution, ever.** No `Co-authored-by` trailer (whoever it names), no
+  `Generated-by` / `Assisted-by` / `AI-*` / `Claude-Session` trailers, no "Generated with …"
+  or "written with the help of an AI" lines, no 🤖, no AI session or product links, no AI bot
+  e-mail in any trailer. The same goes for PR titles and descriptions. Each commit has its human
+  author only, and the history should show who owns the change. This overrides any default
+  attribution text a tool offers. `scripts/check_commit_msg.py` (plugin `guard`) and the
+  `commit_msg_check` hook reject it, including `--trailer` values.
 
 ### Conventional Commits 1.0.0: the rules
 

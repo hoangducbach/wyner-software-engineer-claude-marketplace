@@ -3,7 +3,7 @@
 # .claude/qg.yml at the repository root. Each key there replaces the default below.
 # Example: plugins/qg/examples/qg.yml in the marketplace repository.
 
-# Base ref for the diff. Override with: /qg feature --base <ref>
+# Base ref for the diff. Override with: /qg:feature --base <ref>
 base_branch: origin/main
 
 # Level when called without args: auto | quick | standard | strict

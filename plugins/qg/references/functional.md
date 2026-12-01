@@ -25,7 +25,7 @@ Severity is fixed. Grade a check only when its *Applies when* matches the diff.
 
 ## Bug fix
 
-Graded only in `/qg bug`, at every level and every severity.
+Graded only in `/qg:bug`, at every level and every severity.
 
 | ID | Check | Applies when | How to verify | Ref | Sev |
 |---|---|---|---|---|---|

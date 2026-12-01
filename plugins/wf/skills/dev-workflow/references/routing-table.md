@@ -14,15 +14,15 @@ installed: do the phase yourself with the project's conventions and say so.
 | Need | Skill or command | Agent | Knowledge it reads |
 |---|---|---|---|
 | Turn a vague request into criteria | (you) + `checklists/definition-of-ready.md` | — | `threat-modeling.md`, `privacy-data.md` in `sec:secure-coding` |
-| Design, RFC, ADR | `kb:design` + `/qg decide --adr` | — | `architecture.md`, `design-patterns.md`, `cloud-design-patterns.md`, `well-architected.md`, `api-design.md`, `database.md` |
-| Choose between 2–4 options | `/qg decide` | runs its own subagent | `qg` weights and knock-out rules |
+| Design, RFC, ADR | `kb:design` + `/qg:decide --adr` | — | `architecture.md`, `design-patterns.md`, `cloud-design-patterns.md`, `well-architected.md`, `api-design.md`, `database.md` |
+| Choose between 2–4 options | `/qg:decide` | runs its own subagent | `qg` weights and knock-out rules |
 | Build a feature test-first | `wf:implement-feature` | — | `kb:code` (`testing.md`, language file); `input-output.md` in `sec:secure-coding` |
 | Write or extend tests, refactor safely | `kb:code` | — | `testing.md`, `code-structure.md` |
 | Find a bug's cause | (you) | — | `logging-observability.md` in `kb:ops` |
 | Schema or data migration, API endpoints | `kb:design` | — | `database.md`, `api-design.md`; `api-security.md` in `sec:secure-coding` |
 | Review a diff | `cr:peer-review` | `cr:code-reviewer` | `code-review-standard.md` in `cr:peer-review` |
 | Draft a paste-ready PR review message | `cr:pr-review-message` | — | the ticket's acceptance criteria |
-| Pre-merge verdict | `/qg feature`, `/qg bug` | runs its own subagent | ISO/IEC 25010, OWASP, CWE checks in `qg` |
+| Pre-merge verdict | `/qg:feature`, `/qg:bug` | runs its own subagent | ISO/IEC 25010, OWASP, CWE checks in `qg` |
 | Security audit, threat model | `sec:appsec-review` | `sec:security-auditor` | all of `sec:secure-coding` |
 | Dependency risk | `sec:secure-coding` | — | `supply-chain.md`; `dependencies.md` in `kb:ops` |
 | Performance investigation | `kb:design` | — | `performance.md`; `logging-observability.md` in `kb:ops` |

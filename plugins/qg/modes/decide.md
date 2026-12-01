@@ -1,4 +1,4 @@
-# Quality Gate — Decide (`/qg decide`)
+# Quality Gate — Decide (`/qg:decide`)
 
 Single job: from 2–4 options, return ONE decision on a fixed scale.
 Do NOT write code. Do NOT invent new options (unless every option is knocked out). Do NOT explain theory.

@@ -12,4 +12,4 @@ Senior code review that reports, never edits.
 
 `skills/peer-review/references/review-standards.md` lists the standards behind the labels
 (Google eng-practices, IEEE 1028, ISO/IEC 20246, Conventional Comments, CWE, OWASP) and maps them
-to `/qg` and `sec:appsec-review` severities. Uses `kb` and `sec` when installed.
+to `qg:*` and `sec:appsec-review` severities. Uses `kb` and `sec` when installed.

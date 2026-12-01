@@ -1,8 +1,8 @@
 {
   "name": "qg",
   "displayName": "Quality Gate",
-  "version": "1.0.0",
-  "description": "/qg feature | bug | decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
+  "version": "2.0.0",
+  "description": "/qg:feature, /qg:bug, /qg:decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
   "author": {
     "name": "wyner (hoangducbach)",
     "url": "https://github.com/hoangducbach"

@@ -25,8 +25,8 @@
     {
       "name": "qg",
       "source": "./plugins/qg",
-      "description": "/qg feature | bug | decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
-      "version": "1.0.0",
+      "description": "/qg:feature, /qg:bug, /qg:decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
+      "version": "2.0.0",
       "category": "development",
       "keywords": [
         "quality-gate",
@@ -79,8 +79,8 @@
     {
       "name": "guard",
       "source": "./plugins/guard",
-      "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages, and run the project's formatter after edits.",
-      "version": "1.0.0",
+      "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages and reject every AI attribution mark, and run the project's formatter after edits.",
+      "version": "1.1.0",
       "category": "development",
       "keywords": [
         "hooks",

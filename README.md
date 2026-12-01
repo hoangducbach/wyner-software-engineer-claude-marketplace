@@ -24,7 +24,7 @@ alone; together they hand work to each other.
 | Plugin | What it gives you | Use it |
 |---|---|---|
 | **`wf`** — workflow | Every session: depth rule, non-negotiables, principles, skill map, detected stack. Skills: `dev-workflow` (classify → lightest safe path → gates with evidence), `implement-feature` (test-first). Checklists: DoR, DoD, release | `/wf:dev-workflow`, or just ask; it triggers on "build / fix / ship …" |
-| **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg feature`, `/qg bug`, `/qg decide` |
+| **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg:feature`, `/qg:bug`, `/qg:decide` |
 | **`cr`** — code review | `peer-review` (blocker / should / nit, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
 | **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `/kb:init` copies the rules into a project | Loads by itself when relevant; `/kb:init` once per repo |
@@ -32,7 +32,7 @@ alone; together they hand work to each other.
 
 Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
 "how should this be done here" while coding → `wf:implement-feature` builds test-first →
-`cr:peer-review` (and `sec:appsec-review` when risky) → `/qg feature` gives the merge verdict.
+`cr:peer-review` (and `sec:appsec-review` when risky) → `/qg:feature` gives the merge verdict.
 
 ## Where it came from
 
@@ -48,7 +48,7 @@ The plugins package the `workflow/` setup from
 | `rules/core`, `rules/languages`, `standards/` (rest), `templates/` | `kb` (`code`, `design`, `ops`) |
 | `hooks/` (except session start), `scripts/check_commit_msg.py` | `guard` |
 | `settings.json` permission deny rules | `plugins/guard/settings.recommended.json` (plugins cannot set permissions; copy it) |
-| `.claude/skills/qg/` | `qg` |
+| `.claude/skills/qg/` | `qg` (split into `qg:feature`, `qg:bug`, `qg:decide`) |
 
 Two things a plugin cannot do the way `install.sh` did, and what replaces them:
 

@@ -1,6 +1,6 @@
 ---
 name: design
-description: Wyner design and architecture knowledge to look up before or while building something larger than a local change. Architecture styles and boundaries, design patterns (GoF and enterprise), cloud design patterns (retry, circuit breaker, outbox, saga, CQRS, strangler fig), the Well-Architected pillars, REST/gRPC/GraphQL API design, database schema, indexing and zero-downtime migrations, and performance work. Use when designing a component, API or data model, writing a design doc or ADR, choosing a pattern, planning a migration, or investigating a slow path. Not for line-level code style (use kb:code) or picking between already-listed options (use /qg decide).
+description: Wyner design and architecture knowledge to look up before or while building something larger than a local change. Architecture styles and boundaries, design patterns (GoF and enterprise), cloud design patterns (retry, circuit breaker, outbox, saga, CQRS, strangler fig), the Well-Architected pillars, REST/gRPC/GraphQL API design, database schema, indexing and zero-downtime migrations, and performance work. Use when designing a component, API or data model, writing a design doc or ADR, choosing a pattern, planning a migration, or investigating a slow path. Not for line-level code style (use kb:code) or picking between already-listed options (use /qg:decide).
 metadata:
   author: wyner
   version: 1.0.0
@@ -23,4 +23,4 @@ A lookup, not a procedure. Read only what the decision needs. Files are in
 
 Templates for the write-up live in `kb:ops` (`templates/design-doc.md`, `templates/adr.md`).
 Security of the design: `threat-modeling.md` and `api-security.md` in `sec:secure-coding`.
-To pick one option from several on a fixed scale, run `/qg decide`.
+To pick one option from several on a fixed scale, run `/qg:decide`.

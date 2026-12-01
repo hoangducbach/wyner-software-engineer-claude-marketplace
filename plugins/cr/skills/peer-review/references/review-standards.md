@@ -2,7 +2,7 @@
 
 Which published standards the wyner review skills follow, and how their labels line up, so a
 finding means the same thing in `cr:peer-review`, `cr:pr-review-message`, `sec:appsec-review`
-and `/qg`. Read this when a label is in doubt or when explaining a label to an author.
+and `qg:*`. Read this when a label is in doubt or when explaining a label to an author.
 
 ## Contents
 - Standards used
@@ -17,7 +17,7 @@ and `/qg`. Read this when a label is in doubt or when explaining a label to an a
 | What a reviewer is for | Google Engineering Practices, *Code Review Developer Guide* | Approve when the change improves code health; review in order design → functionality → complexity → tests → naming → comments → style |
 | Review process | IEEE 1028-2008 (software reviews and audits), ISO/IEC 20246:2017 (work product reviews) | Roles (author ≠ reviewer), entry and exit criteria, recorded outcome |
 | Comment wording | Conventional Comments (conventionalcomments.org) | `label (decoration): subject` with blocking / non-blocking |
-| Quality model | ISO/IEC 25010:2023 | Group names and attribute names in `/qg` |
+| Quality model | ISO/IEC 25010:2023 | Group names and attribute names in `qg:feature` and `qg:bug` |
 | Weakness IDs | MITRE CWE, CWE Top 25 | Evidence for bugs and security findings |
 | Security | OWASP Top 10:2025, OWASP API Security Top 10:2023, ASVS 5.0, OWASP Code Review Guide 2.0 | Security labels and test cases |
 | Language style | Google style guides (`kb:code`) | Style findings only when no project linter decides it |
@@ -25,7 +25,7 @@ and `/qg`. Read this when a label is in doubt or when explaining a label to an a
 
 ## One severity scale, four vocabularies
 
-| Level | `cr:peer-review` | `cr:pr-review-message` | `/qg` | `sec:appsec-review` | Conventional Comments | Blocks merge |
+| Level | `cr:peer-review` | `cr:pr-review-message` | `qg:feature`, `qg:bug` | `sec:appsec-review` | Conventional Comments | Blocks merge |
 |---|---|---|---|---|---|---|
 | 1 | blocker | bug | Blocker | Critical, High | `issue (blocking)` | Yes |
 | 2 | should | suggestion | Major | Medium | `suggestion (blocking)` or `issue (non-blocking)` | Usually; author may argue with reasons |

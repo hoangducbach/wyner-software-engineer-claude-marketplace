@@ -22,7 +22,7 @@ hurt the people who maintain it next.
 - The language rule for the files in the diff (`languages/<lang>.md` in skill `kb:code`). It usually loads on its own when you read the file.
 - `testing.md` (skill `kb:code`) if the diff has tests or should have.
 - `security-review-checklist.md` (skill `sec:secure-coding`) for the quick security pass. A deep security review is `sec:appsec-review`.
-- `references/severity-levels.md` before assigning a label, `references/review-standards.md` for the standards behind the labels and how they map to `/qg` and `sec:appsec-review`, `references/review-checklist.md` in deep mode, `references/comment-examples.md` when unsure how to word a finding, and `references/review-output-template.md` for the report shape.
+- `references/severity-levels.md` before assigning a label, `references/review-standards.md` for the standards behind the labels and how they map to `qg:*` and `sec:appsec-review`, `references/review-checklist.md` in deep mode, `references/comment-examples.md` when unsure how to word a finding, and `references/review-output-template.md` for the report shape.
 
 ## Depth
 
