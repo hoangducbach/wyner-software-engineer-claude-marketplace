@@ -1,0 +1,93 @@
+{
+  "name": "wyner",
+  "owner": {
+    "name": "wyner (hoangducbach)",
+    "url": "https://github.com/hoangducbach"
+  },
+  "metadata": {
+    "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wf",
+      "source": "./plugins/wf",
+      "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "workflow",
+        "tdd",
+        "definition-of-done",
+        "senior"
+      ]
+    },
+    {
+      "name": "qg",
+      "source": "./plugins/qg",
+      "description": "/qg feature | bug | decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "quality-gate",
+        "iso-25010",
+        "owasp",
+        "cwe",
+        "adr",
+        "atam"
+      ]
+    },
+    {
+      "name": "cr",
+      "source": "./plugins/cr",
+      "description": "Senior code review: cr:peer-review (blocker/should/nit with file:line and verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. Labels follow Google eng-practices and Conventional Comments.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "code-review",
+        "pull-request",
+        "conventional-comments"
+      ]
+    },
+    {
+      "name": "sec",
+      "source": "./plugins/sec",
+      "description": "Application security: sec:appsec-review (OWASP Top 10:2025 mapped findings, scanners, threat model, BLOCK / FIX BEFORE RELEASE / PASS), sec:secure-coding knowledge base, and an independent sec:security-auditor agent.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "security",
+        "owasp",
+        "appsec",
+        "threat-model"
+      ]
+    },
+    {
+      "name": "kb",
+      "source": "./plugins/kb",
+      "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ops (CI/CD, observability, dependencies, git, docs, templates). /kb:init copies the rules into a project.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "knowledge",
+        "standards",
+        "google-style-guide",
+        "architecture",
+        "patterns"
+      ]
+    },
+    {
+      "name": "guard",
+      "source": "./plugins/guard",
+      "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages, and run the project's formatter after edits.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": [
+        "hooks",
+        "safety",
+        "secrets",
+        "guardrails"
+      ]
+    }
+  ]
+}

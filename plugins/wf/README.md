@@ -1,0 +1,15 @@
+# wf — Workflow
+
+Makes Claude work like a disciplined senior engineer, light by default.
+
+- **Every session** (SessionStart hook): the depth rule (light by default, deep on "thorough",
+  "production-ready", "kỹ", "đầy đủ"), the non-negotiables, the core principles, a map of which
+  wyner skill to load for which question, and the detected stack with the project's own lint
+  and test commands.
+- **`/wf:dev-workflow`** classifies the task (feature, bugfix, refactor, hotfix, infra), runs only
+  the phases it needs, and reports each gate with evidence. In deep mode it hands review to the
+  `cr:code-reviewer` and `sec:security-auditor` agents and finishes with `/qg`.
+- **`/wf:implement-feature`** builds test-first: red, green, refactor, verify, self-check.
+- `checklists/`: Definition of Ready, Definition of Done, release checklist.
+
+Works alone; uses `kb`, `cr`, `sec` and `qg` when installed. Needs `python3` and `git`.

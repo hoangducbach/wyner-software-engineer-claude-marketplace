@@ -1,0 +1,81 @@
+# wyner — senior software engineering plugins for Claude Code
+
+A Claude Code plugin marketplace that makes Claude plan, code, test and review like a
+disciplined senior engineer. Light by default: for a normal request Claude follows the rules and
+does only what you asked; the full process runs when you ask for it ("thorough",
+"production-ready", "kỹ", "đầy đủ") or call a command.
+
+## Install
+
+```bash
+claude plugin marketplace add hoangducbach/wyner-software-engineer-claude-marketplace
+```
+
+```bash
+claude plugin install wf@wyner
+```
+
+Install the others the same way (`qg@wyner`, `cr@wyner`, `sec@wyner`, `kb@wyner`, `guard@wyner`),
+or inside Claude Code run `/plugin` and pick them from the `wyner` marketplace. Each plugin works
+alone; together they hand work to each other.
+
+## Plugins
+
+| Plugin | What it gives you | Use it |
+|---|---|---|
+| **`wf`** — workflow | Every session: depth rule, non-negotiables, principles, skill map, detected stack. Skills: `dev-workflow` (classify → lightest safe path → gates with evidence), `implement-feature` (test-first). Checklists: DoR, DoD, release | `/wf:dev-workflow`, or just ask; it triggers on "build / fix / ship …" |
+| **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg feature`, `/qg bug`, `/qg decide` |
+| **`cr`** — code review | `peer-review` (blocker / should / nit, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
+| **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
+| **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, templates). `/kb:init` copies the rules into a project | Loads by itself when relevant; `/kb:init` once per repo |
+| **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; formatter after edits | Always on once installed |
+
+Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
+"how should this be done here" while coding → `wf:implement-feature` builds test-first →
+`cr:peer-review` (and `sec:appsec-review` when risky) → `/qg feature` gives the merge verdict.
+
+## Where it came from
+
+The plugins package the `workflow/` setup from
+[hoangducbach/skills](https://github.com/hoangducbach/skills) plus the Quality Gate skill.
+
+| `workflow/.claude/…` | Now in |
+|---|---|
+| `CLAUDE.md` (always loaded) | `wf` SessionStart hook → `plugins/wf/context/engineering.md` |
+| `skills/dev-workflow`, `skills/implement-feature`, `checklists/` | `wf` |
+| `skills/peer-review`, `skills/pr-review-message`, `standards/code-review.md` | `cr` |
+| `skills/appsec-review`, `security/`, `scripts/run_scanners.sh` | `sec` |
+| `rules/core`, `rules/languages`, `standards/` (rest), `templates/` | `kb` (`code`, `design`, `ops`) |
+| `hooks/` (except session start), `scripts/check_commit_msg.py` | `guard` |
+| `settings.json` permission deny rules | `plugins/guard/settings.recommended.json` (plugins cannot set permissions; copy it) |
+| `.claude/skills/qg/` | `qg` |
+
+Two things a plugin cannot do the way `install.sh` did, and what replaces them:
+
+- **Path-scoped rules** (`paths:` frontmatter) only load from the project's own `.claude/rules/`.
+  `/kb:init` copies them there; commit the result.
+- **Permission rules** cannot ship in a plugin. `guard`'s hooks enforce the same denials; the
+  deny list is in `plugins/guard/settings.recommended.json` for a second layer.
+
+`third-party/pstack-claude` from the source repo is not part of this marketplace (it routes every
+task through its own mode, which conflicts with "light by default"). Add its own marketplace if you
+want it.
+
+## Per-project settings
+
+- `.claude/qg.yml` — Quality Gate overrides (base branch, constraints for `decide`, privacy law,
+  language). Example: `plugins/qg/examples/qg.yml`.
+- `.claude/rules/wyner/` — written by `/kb:init`.
+- Project facts (build commands, domain terms) stay in the project's own `CLAUDE.md`.
+
+## Develop
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Before every commit:
+
+```bash
+python3 tools/check.py
+```
+
+```bash
+claude plugin validate .
+```

@@ -1,0 +1,18 @@
+{
+  "name": "guard",
+  "displayName": "Guard hooks",
+  "version": "1.0.0",
+  "description": "Safety hooks: block destructive shell commands, force pushes and --no-verify, scan for secrets before commits, block reads of credential files, lint Conventional Commit messages, and run the project's formatter after edits.",
+  "author": {
+    "name": "wyner (hoangducbach)",
+    "url": "https://github.com/hoangducbach"
+  },
+  "homepage": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace/tree/main/plugins/guard",
+  "repository": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace",
+  "keywords": [
+    "hooks",
+    "safety",
+    "secrets",
+    "guardrails"
+  ]
+}

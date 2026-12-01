@@ -1,0 +1,18 @@
+{
+  "name": "wf",
+  "displayName": "Workflow",
+  "version": "1.0.0",
+  "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables and stack detection loaded every session; /wf:dev-workflow orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates; /wf:implement-feature builds test-first.",
+  "author": {
+    "name": "wyner (hoangducbach)",
+    "url": "https://github.com/hoangducbach"
+  },
+  "homepage": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace/tree/main/plugins/wf",
+  "repository": "https://github.com/hoangducbach/wyner-software-engineer-claude-marketplace",
+  "keywords": [
+    "workflow",
+    "tdd",
+    "definition-of-done",
+    "senior"
+  ]
+}
