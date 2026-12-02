@@ -138,8 +138,8 @@ def analyze(command):
 
 
 HINTS = {
-    "rm": "Delete specific files by name, or ask the user to run this one themselves.",
-    "git": "Ask the user to run this themselves if it is really intended. Don't bypass hooks or rewrite shared history.",
+    "rm": "Approve only if every one of these paths is meant to go; deleting files by name is safer.",
+    "git": "Approve only if you mean it: this rewrites shared history, discards work or skips the checks.",
     "download": "Download to a file, read it, verify a checksum, then run it.",
     "secret": "Read the .env.example or the config schema instead. Never open real credentials.",
 }

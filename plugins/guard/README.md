@@ -2,7 +2,21 @@
 
 Hooks that stop the costly mistakes before they happen, and keep AI attribution out of commits
 and pull requests (the marks are defined once, in `scripts/ai_marks.py`). Each hook fails closed: if it crashes,
-the action is blocked.
+the action stops for you to decide.
+
+## Ask or block
+
+By default every hook **asks**: Claude Code stops the tool call and shows a permission prompt
+with the reason ("force push rewrites shared history", "commit carries AI attribution", …). You
+approve it or not. To refuse outright instead, set `WYNER_GUARD_MODE=block`, for example in the
+`env` block of `~/.claude/settings.json` or a project's `.claude/settings.json`:
+
+```json
+{ "env": { "WYNER_GUARD_MODE": "block" } }
+```
+
+A hook that crashes asks (or blocks) too, so a bug in a guard never lets an action through
+unchecked. In a headless run (`claude -p`) nobody can answer the prompt, so the action does not run.
 
 | Hook | Event | Blocks or does |
 |---|---|---|

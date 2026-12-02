@@ -27,7 +27,28 @@ def read_event() -> dict:
     return event if isinstance(event, dict) else {}
 
 
+def guard_mode() -> str:
+    """`ask` (default): the user sees a permission prompt with the reason and decides.
+    `block`: the action is refused outright. Set with WYNER_GUARD_MODE in the env block of
+    settings.json, or in the shell that starts Claude Code."""
+    mode = os.environ.get("WYNER_GUARD_MODE", "ask").strip().lower()
+    return mode if mode in ("ask", "block") else "ask"
+
+
 def block(hook: str, reason: str, hint: str = "") -> NoReturn:
+    """Stops the tool call for a person to decide (`ask`), or refuses it (`block`)."""
+    if guard_mode() == "ask":
+        message = f"[{hook}] {reason}"
+        if hint:
+            message += f"\n{hint}"
+        print(json.dumps({
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "ask",
+                "permissionDecisionReason": message,
+            }
+        }))
+        sys.exit(0)
     message = f"[{hook}] Blocked: {reason}"
     if hint:
         message += f"\n{hint}"
