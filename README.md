@@ -1,4 +1,4 @@
-# wyner — senior software engineering plugins for Claude Code
+# Wyner — Software engineering plugins for Claude Code
 
 A Claude Code plugin marketplace that makes Claude plan, code, test and review like a
 disciplined senior engineer. Light by default: for a normal request Claude follows the rules and
