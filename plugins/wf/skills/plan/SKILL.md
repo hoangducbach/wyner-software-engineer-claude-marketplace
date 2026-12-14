@@ -4,7 +4,7 @@ description: Turns a request, issue or ticket into a plan before any code is wri
 compatibility: Claude Code with the wyner wf plugin. Uses the kb and sec plugins when installed. Read-only, it writes no code.
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Plan
@@ -55,6 +55,8 @@ Details, examples and the AC-or-DoD table: `references/acceptance-criteria.md`.
 4. **List assumptions and questions.** State assumptions so they can be corrected. Ask only a
    question whose answer changes an AC or the slices; give your recommended answer with it.
 5. **Slice.** Vertical, small, ordered by dependency then risk; every AC in exactly one slice.
+   Count the packages or layers the change touches. Three or more → propose one stacked PR per
+   group that can merge alone (see Troubleshooting).
 6. **Flag risks** that need more than a normal review (auth, personal data, money, migration,
    public API) and say whether a threat model, design doc or ADR is needed.
 7. **Gate.** Check the Definition of Ready items for this depth; report what is missing.
@@ -96,3 +98,7 @@ message as a known one); threat model flagged as required; four slices; DoR chec
   response, an export) or an operator-visible one (admin page, metric); if none exists, ask
   whether one is needed.
 - **Too many ACs (more than about 8).** The issue is too big: propose splitting it into issues.
+- **The change touches three or more packages or layers** (contract, worker, db, UI…). Propose
+  stacked PRs, one per layer that can merge alone, for example (a) worker and db write the view,
+  (b) the contract adds the record, (c) the console page reads it. One wide PR reviews slowly,
+  conflicts with main on every merge, and each merge risks dropping something.

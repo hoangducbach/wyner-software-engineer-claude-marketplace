@@ -27,6 +27,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Security audit, threat model | `sec:appsec-review` | `sec:security-auditor` | all of `sec:secure-coding` |
 | Dependency risk | `sec:secure-coding` | — | `supply-chain.md`; `dependencies.md` in `kb:ops` |
 | Performance investigation | `kb:design` | — | `performance.md`; `logging-observability.md` in `kb:ops` |
+| Handle review comments, bot findings, merges from main on an open PR | `wf:pr-followup` | — | `git-workflow.md`, `writing-style.md` in `kb:ops` |
 | Commit, PR, release | `wf:ship` | — | `git-workflow.md`, `templates/pr.md`, `templates/changelog.md` in `kb:ops` |
 | CI/CD, Docker, IaC, observability | `kb:ops` | — | `devops.md`, `logging-observability.md`; `infra-container.md`, `secrets.md` in `sec:secure-coding` |
 | Release, rollback plan | `checklists/release-checklist.md` | — | `git-workflow.md`, `templates/runbook.md` in `kb:ops`; pre-release checklist in `sec:secure-coding` |

@@ -18,6 +18,9 @@ Makes Claude work like a disciplined senior engineer, light by default.
 - **`/wf:refactor`** pin behavior with tests, then small steps that keep them green, no behavior change.
 - **`/wf:ship`** Definition of Done check, Conventional Commits, PR description (what/why, ACs,
   verification, rollback), SemVer release; never AI attribution, never a `claude/…` branch.
+- **`/wf:pr-followup`** after the PR is open: read every comment once, group by root cause, fix
+  each cause once, push back on low-value findings, simplify after two or three bot rounds, merge
+  main safely, reply in one or two sentences.
 - `checklists/`: Definition of Ready, Definition of Done, release checklist.
 
 Works alone; uses `kb`, `cr`, `sec` and `qg` when installed. Needs `python3` and `git`.

@@ -93,6 +93,29 @@ Follow the framework's convention (`describe/it`, `@DisplayName`, Go subtests).
 - A flaky test gets fixed or quarantined with an issue link. Don't retry it until it passes:
   the flakiness often signals a real race condition.
 
+## Test through the real write path
+
+**Rule:** fixtures and setup write data through the same function production uses. A test that
+inserts rows or documents directly (admin client, raw SQL, a hand-built JSON blob) skips the
+encoding, validation and permissions of the real path, and can pass while production is broken.
+Flag any such shortcut in review as a risk.
+
+✅ `await putLighterView(db, view)` in the fixture, then the reader under test reads it.
+❌ `admin.set("views/w1", JSON.stringify(view))` in the fixture while production double-encodes
+the JSON in `putLighterView`: the test passes, the console never reads a real view.
+
+**When not to apply:** seeding a state production can no longer create (legacy rows); label it.
+
+## Extend the harness, not the code
+
+**Rule:** when the e2e or integration harness cannot create a real state, extend the harness
+(add a helper that runs the real writer, a fake worker, a clock control). Never change how the
+product works so the harness can reach it.
+
+**Why:** code bent to fit a harness carries that shape into production. Example: a status was
+inferred from partial votes because the e2e harness could not write the worker's view; the
+inference later showed wrong states to users.
+
 ## TDD loop
 
 Red (write a failing test for the next behavior) → Green (the simplest code that passes) →

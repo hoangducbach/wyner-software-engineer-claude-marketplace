@@ -27,6 +27,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Security audit, threat model | `wyner:sec-appsec-review` | `wyner:security-auditor` | all of `wyner:sec-secure-coding` |
 | Dependency risk | `wyner:sec-secure-coding` | — | `supply-chain.md`; `dependencies.md` in `wyner:kb-ops` |
 | Performance investigation | `wyner:kb-design` | — | `performance.md`; `logging-observability.md` in `wyner:kb-ops` |
+| Handle review comments, bot findings, merges from main on an open PR | `wyner:wf-pr-followup` | — | `git-workflow.md`, `writing-style.md` in `wyner:kb-ops` |
 | Commit, PR, release | `wyner:wf-ship` | — | `git-workflow.md`, `templates/pr.md`, `templates/changelog.md` in `wyner:kb-ops` |
 | CI/CD, Docker, IaC, observability | `wyner:kb-ops` | — | `devops.md`, `logging-observability.md`; `infra-container.md`, `secrets.md` in `wyner:sec-secure-coding` |
 | Release, rollback plan | `checklists/release-checklist.md` | — | `git-workflow.md`, `templates/runbook.md` in `wyner:kb-ops`; pre-release checklist in `wyner:sec-secure-coding` |

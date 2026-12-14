@@ -4,7 +4,7 @@ description: Writes or improves tests for code that already exists - finds the g
 compatibility: Claude Code with the wyner wf plugin. Uses the kb plugin when installed. Needs git and python3; uses the project's own test runner.
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Test
@@ -41,7 +41,8 @@ installed, use the project's conventions and say so.
 4. **Write the tests,** one behavior per test, named for the behavior
    (`rejects_expired_coupon`, not `test_coupon_2`). Assert on outcomes, not on internal calls.
    Use the lowest level that proves the behavior; fake only what crosses a boundary (network,
-   clock, randomness, filesystem).
+   clock, randomness, filesystem). Set up data through the production write function, never by
+   inserting it directly (`testing.md` in `kb:code`).
 5. **Prove each test can fail.** Break the code under test briefly (or invert the assertion) and
    see it fail, then restore. A test that cannot fail is removed.
 6. **Run** the new tests, then the suite, lint and type check, with the project's commands.
@@ -57,6 +58,10 @@ add retries, raise timeouts blindly, or `skip` the test to make it pass.
 
 - Don't change production code to make it testable without saying so; a seam (inject the
   clock, pass the client in) is fine and is named in the report.
+- Existing tests that insert data by another path than production's: list them under "Risks"
+  in the report; they can pass while the real write path is broken.
+- The harness cannot create a real state: extend the harness. Never change product behavior so
+  the harness can reach it.
 - A test that reveals a bug: stop, report it with the failing test, and hand it to `wf:debug`.
   Don't change the expected value to match wrong output.
 - Characterization tests (record what the code does today) are labelled as such, so nobody reads
@@ -72,6 +77,7 @@ Tests added: <n> — <names of the key ones>
 Can fail: <how each was checked>
 Checks: <command: result> for tests, lint, types
 Bugs found: <none, or test name + one line>
+Risks: <tests whose setup bypasses the production write path, or none>
 ```
 
 ## Quality gate

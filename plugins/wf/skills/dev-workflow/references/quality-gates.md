@@ -27,6 +27,12 @@ gates below run in order; a task only needs the gates for the phases its depth i
 - **Run it yourself.** Another agent's "tests pass" doesn't count until you've seen the output, or it's clearly quoted.
 - **Quote the command and the result.** "Ran `npm test`: 58 passed, 0 failed" beats "tests pass".
 - **State what was not run.** A scanner that isn't installed is "skipped", never "clean". A test suite that doesn't exist is "no tests", never "passes".
+- **A zero is a claim too.** "0 failures", "0 unresolved threads" or an empty search result
+  counts only after you looked at the raw data once and confirmed the filter reads real fields.
+  A typo in a `jq` field name (`.resolved` for `.isResolved`) returns 0 forever.
+- **Wait for the real end.** A loop that waits for a job matches the exact final line
+  (`grep -E '^(PASS|FAIL)'`, `^Done$`) and the failure line too. A loose pattern such as
+  `grep "worker test"` can match the echoed command and stop the wait early.
 - **Independence.** Review gates count only when the reviewer is not the author (a separate agent, or the user).
 
 ## When a gate fails

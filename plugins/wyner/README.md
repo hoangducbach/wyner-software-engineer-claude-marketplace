@@ -20,7 +20,7 @@ not both: with both, every skill appears twice and every hook runs twice.
 | Separate plugins | All in one |
 |---|---|
 | `/qg:feature`, `/qg:bug`, `/qg:decide` | `/wyner:qg-feature`, `/wyner:qg-bug`, `/wyner:qg-decide` |
-| `wf:plan`, `wf:implement-feature`, `wf:debug`, `wf:test`, `wf:refactor`, `wf:ship`, `wf:dev-workflow` | `wyner:wf-plan`, `wyner:wf-implement-feature`, `wyner:wf-debug`, … |
+| `wf:plan`, `wf:implement-feature`, `wf:debug`, `wf:test`, `wf:refactor`, `wf:ship`, `wf:pr-followup`, `wf:dev-workflow` | `wyner:wf-plan`, `wyner:wf-implement-feature`, `wyner:wf-debug`, … |
 | `cr:peer-review`, `cr:pr-review-message` | `wyner:cr-peer-review`, `wyner:cr-pr-review-message` |
 | `sec:appsec-review`, `sec:secure-coding` | `wyner:sec-appsec-review`, `wyner:sec-secure-coding` |
 | `kb:code`, `kb:design`, `kb:ops`, `kb:init` | `wyner:kb-code`, `wyner:kb-design`, `wyner:kb-ops`, `wyner:kb-init` |

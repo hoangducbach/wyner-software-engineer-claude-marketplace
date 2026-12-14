@@ -55,6 +55,31 @@ Source dependencies point inward, toward the domain:
   reliable publishing, and sagas with compensating actions for multi-step workflows.
 - Strong consistency belongs inside one boundary, in one transaction.
 
+## One source of truth for state
+
+**Rule:** each piece of state shown to a user or used to allow an action comes from one source,
+computed in one place.
+
+- **Stale data shows its age.** When the source is old or missing, show how old it is and lock
+  the actions that depend on it. Don't fall back to a weaker or older source (history, an
+  inference, a default) to fill the gap.
+- **Status and allowed actions come from the same function,** so the screen can never offer an
+  action the status forbids.
+- **Irreversible facts never disappear.** Evidence that cannot be undone (settled, paid,
+  deleted) wins over every fallback and every newer-but-weaker reading.
+
+**Why:** a fallback to a weaker source looks like resilience but shows a state that is no longer
+true. Example: when a worker's view was older than 60 s, the console fell back to vote history
+and showed a market as open again after it had settled.
+
+✅ `const view = readView(); if (view.ageMs > STALE_MS) return { status: view.status, stale: true, actions: [] }`
+❌ `if (view.ageMs > STALE_MS) return statusFromVoteHistory(votes)`
+
+**Verify:** grep the read path for `fallback`, `else`, `??` after a staleness check; each branch
+must keep the same source or lock actions.
+**When not to apply:** two sources that are equally authoritative (a primary and its synchronous
+replica).
+
 ## Cross-cutting concerns
 
 Decide these once per system and document them: authN/authZ, configuration, logging/metrics/

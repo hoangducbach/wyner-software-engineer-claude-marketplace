@@ -41,5 +41,5 @@ repository root (see `examples/qg.yml`): `base_branch`, `mandatory_groups`, `dis
 | `router.md` | Shared front: level, profile, context, subagent |
 | `config.yml` | Plugin defaults (override in `.claude/qg.yml`) |
 | `modes/` | `feature.md`, `bug.md`, `decide.md` |
-| `references/` | Checks: F0–F12 and B1–B4, S-Au/Az/In/Se/Cr/Pv/Ac/Dp/Rs, R1–R7, P1–P6, O1–O5, M1–M6 |
+| `references/` | Checks: F0–F12 and B1–B4, S-Au/Az/In/Se/Cr/Pv/Ac/Dp/Rs, R1–R8, P1–P6, O1–O5, M1–M6 |
 | `decide/` | Attribute weights and profiles, ADR template |

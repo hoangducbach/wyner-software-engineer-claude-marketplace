@@ -4,7 +4,7 @@ description: End-to-end orchestrator for software development tasks. Classifies 
 compatibility: Claude Code with the wyner wf plugin. Uses the kb, cr, sec and qg plugins when installed. Needs git and python3.
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Dev workflow
@@ -75,6 +75,7 @@ work, then check that phase's gate (see `references/quality-gates.md`) before mo
 - The author never approves their own change. In deep mode, run `wyner:cr-peer-review` and
   `wyner:sec-appsec-review` in the `wyner:code-reviewer` and `wyner:security-auditor` agents, giving them the diff and
   acceptance criteria but not your reasoning, so they judge what the code does.
+- After the PR is open, reviews, bot findings and merges from main go to `wyner:wf-pr-followup`.
 - Commit, push and open PRs only when the user asks. Ask before any destructive or
   outward-facing action (`agent-safety.md` (skill `wyner:sec-secure-coding`)).
 
@@ -91,7 +92,9 @@ Next: <the deeper step you'd offer, or the follow-up>
 ```
 
 Use `-` for gates that don't apply at this depth, and say why in "Not done". Never mark a gate
-✓ that you did not actually run.
+✓ that you did not actually run. Before reporting a count or a "none", check it against the raw
+output once (see "Evidence rules" in `references/quality-gates.md`): a filter that reads a wrong
+field returns 0 every time.
 
 ## Examples
 

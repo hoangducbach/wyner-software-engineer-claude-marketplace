@@ -85,6 +85,29 @@ Floating promises swallow errors; `JSON.parse` returns `any`; `Array.sort()` wit
 comparator sorts numbers as strings; mutating props or state in React or Angular; `Date` time
 zones (use `Temporal` or a date library, and store UTC).
 
+## React: derive from boundaries, not from the clock
+
+**Rule:** derived data depends only on the time boundary it needs ("still fresh?", "expired?"),
+never on a ticking clock value. Keep the per-second clock inside the small component that shows
+it.
+
+**Why:** a `now` state that updates every second and feeds a table's `useMemo` recomputes the
+whole table every second.
+
+```tsx
+// ❌ the whole table re-renders every second
+const now = useNow(1000);
+const rows = useMemo(() => markets.map(m => toRow(m, now)), [markets, now]);
+// ✅ rows change only when a market crosses the stale boundary
+const isStale = useBoundary(view.updatedAt + STALE_MS); // flips once, at the boundary
+const rows = useMemo(() => markets.map(m => toRow(m, isStale)), [markets, isStale]);
+// the countdown text lives in <Age since={view.updatedAt} />, which owns its own timer
+```
+
+**Verify:** React DevTools Profiler: idle page shows no table commits per second.
+**When not to apply:** the value shown is itself the clock (a countdown), and only that leaf
+re-renders.
+
 ## Docs
 
 TSDoc/JSDoc (`/** … */`) on exported symbols: describe behavior, `@param`, `@returns`,

@@ -77,7 +77,10 @@ Practical notes:
 - **Described:** use `skills/ops/templates/pr.md` to say what, why, how it was tested, risks and
   rollback. Screenshots for UI changes.
 - **Self-reviewed** before requesting review: read your own diff and remove debug code.
-- **Up to date** with `main` before merging, and CI green on the merge result.
+- **Up to date** with `main` before merging, and CI green on the merge result (see "Merging
+  main into your branch").
+- **Stacked when wide:** a change that touches three or more packages or layers goes in stacked
+  PRs, one per part that can merge alone.
 
 ## Merge policy
 
@@ -89,6 +92,30 @@ Practical notes:
 
 Rebase your own branch freely before review. After review starts, add commits instead of
 force-pushing, so reviewers can see what changed. Never rewrite shared branch history.
+
+## Merging main into your branch
+
+**Rule:** a merge that git finished without a conflict is not proof that it is correct. After
+every merge of `main`:
+
+1. **Re-check every place your feature registers itself:** lists of kinds, enums, allowlists,
+   routing tables, switch cases, config maps. Grep each one for your entries and compare with the
+   branch before the merge (`git show HEAD^1:<file>`).
+2. **Run the whole test suite,** not only the tests for your part.
+3. **Generate files only after resolving.** Run generators (snapshots, allowance lists, lockfiles,
+   codegen) after `git add` of every resolved file. During a merge, an unresolved file appears
+   once per stage in git's file list, so a generator that reads that list writes duplicates.
+
+**Why:** when `main` rewrites a list your branch appended to, git can take `main`'s version of
+the hunk and silently drop your entry. Only a full test run or a direct check catches it.
+
+✅ After merging, `grep -n refund_report` in every kind list shows the entry still present;
+full suite passes.
+❌ "Merged cleanly, my tests pass" while `main` rewrote `requiredQuorum` and `refund_report`
+vanished from it.
+
+**Verify:** `git diff HEAD^1 -- <registry files>` shows none of your entries removed.
+**When not to apply:** a fast-forward merge, where git combined nothing.
 
 ## Versioning: SemVer
 
