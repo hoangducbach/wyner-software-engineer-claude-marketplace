@@ -85,7 +85,7 @@ why, how it was verified, and how to roll back.
 `feat(cart): add reorder button` and `test(cart): cover discontinued items`. Not pushed. Report.
 
 **PR.** "push và tạo PR." Push the feature branch; PR titled `feat(cart): add reorder from order
-history`, body with AC1–AC4 and their checks, `npm test` output, rollback "revert; no migration".
+history`, body with the AC checklist and each check, `npm test` output, rollback "revert; no migration".
 
 **Release.** "release bản mới." Commits since `v1.4.2`: two `feat`, one `fix` → `v1.5.0`. CHANGELOG
 updated, checklist walked, annotated tag created; pushed only after the user confirms.

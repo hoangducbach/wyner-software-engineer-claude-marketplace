@@ -13,10 +13,10 @@ criteria follow `acceptance-criteria.md`.
 **Out of scope:** <what it deliberately does not>
 
 ### Acceptance criteria
-AC1  <result>.
-     Check: <manual step to observe it>
-AC2  If <condition>, <result>.
-     Check: <manual step>
+- [ ] <result>.
+  Check: <manual step to observe it>
+- [ ] If <condition>, <result>.
+  Check: <manual step>
 
 ### Assumptions and questions
 - Assumption: <what you assumed, so the user can correct it>
@@ -25,8 +25,8 @@ AC2  If <condition>, <result>.
 ### Slices
 | # | Slice (what ships) | Delivers | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | <smallest piece a user or caller can observe> | AC1 | — | <low / note> |
-| 2 | <next piece> | AC2, AC3 | 1 | <note> |
+| 1 | <smallest piece a user or caller can observe> | <a few words from each AC it delivers> | — | <low / note> |
+| 2 | <next piece> | <…> | 1 | <note> |
 
 ### Risks and checks
 - <auth, personal data, migration, money, public API: the extra review it needs>
@@ -43,6 +43,7 @@ AC2  If <condition>, <result>.
 - **Small:** one reviewable PR, about 400 changed lines or less, a few days of work at most.
 - **Ordered** by dependency first, then by risk: the slice that could invalidate the plan goes
   first.
+- **Delivers** names each AC by a few of its own words, not by a number.
 - **Every AC lands in exactly one slice.** An AC no slice delivers is a gap; a slice with no AC
   is scope creep or belongs in the DoD.
 
@@ -56,14 +57,14 @@ AC2  If <condition>, <result>.
 **Out of scope:** Mobile app; scheduled or recurring orders.
 
 ### Acceptance criteria
-AC1  A signed-in customer sees "Reorder" on each of their past orders.
-     Check: sign in as a customer with 2 past orders, open Order history, see 2 buttons.
-AC2  When the customer clicks "Reorder", the cart contains the same items and quantities.
-     Check: reorder an order with 3 items, open the cart, compare.
-AC3  If an item is no longer sold, the cart shows the other items and "1 item is no longer available".
-     Check: discontinue one product in admin, reorder, read the message.
-AC4  If the cart already holds items, the reordered items are added to them, not replacing them.
-     Check: put 1 item in the cart, reorder a 2-item order, see 3 lines.
+- [ ] A signed-in customer sees "Reorder" on each of their past orders.
+  Check: sign in as a customer with 2 past orders, open Order history, see 2 buttons.
+- [ ] When the customer clicks "Reorder", the cart contains the same items and quantities.
+  Check: reorder an order with 3 items, open the cart, compare.
+- [ ] If an item is no longer sold, the cart shows the other items and "1 item is no longer available".
+  Check: discontinue one product in admin, reorder, read the message.
+- [ ] If the cart already holds items, the reordered items are added to them, not replacing them.
+  Check: put 1 item in the cart, reorder a 2-item order, see 3 lines.
 
 ### Assumptions and questions
 - Assumption: prices are today's prices, not the prices of the past order.
@@ -72,8 +73,8 @@ AC4  If the cart already holds items, the reordered items are added to them, not
 ### Slices
 | # | Slice (what ships) | Delivers | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | Reorder button adds available items to the cart | AC1, AC2, AC4 | — | Low |
-| 2 | Message for items no longer sold | AC3 | 1 | Low |
+| 1 | Reorder button adds available items to the cart | "Reorder" shown; same items in cart; added to existing cart | — | Low |
+| 2 | Message for items no longer sold | item no longer sold | 1 | Low |
 
 ### Risks and checks
 - Order lookup must stay scoped to the signed-in customer (object-level authorization).

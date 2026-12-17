@@ -22,7 +22,9 @@ The one standard for acceptance criteria (AC) in every wyner skill: `wyner:wf-pl
 
 ## Format
 
-Number every AC (`AC1`, `AC2`, …) so tests, PRs and reviews can point to it. One result per AC.
+List the ACs as a Markdown checklist (`- [ ]`), one result per item. Don't label them `AC1`,
+`AC2`: the person checks each box by hand, and the item's own words are how tests, PRs and
+reviews refer to it.
 
 | Kind | Shape |
 |---|---|
@@ -36,12 +38,12 @@ and the check line is `Kiểm tra: …`.
 Each AC carries a **Check** line: the manual way to observe it, without a test.
 
 ```
-AC1  A signed-in customer sees "Reorder" on each of their past orders.
-     Check: sign in as a customer with 2 past orders, open Order history, see 2 buttons.
-AC2  When the customer clicks "Reorder", the cart contains the same items and quantities.
-     Check: click Reorder on an order with 3 items, open the cart, compare.
-AC3  If an item is no longer sold, the cart shows the other items and the message "1 item is no longer available".
-     Check: discontinue one product in admin, reorder, read the message.
+- [ ] A signed-in customer sees "Reorder" on each of their past orders.
+  Check: sign in as a customer with 2 past orders, open Order history, see 2 buttons.
+- [ ] When the customer clicks "Reorder", the cart contains the same items and quantities.
+  Check: click Reorder on an order with 3 items, open the cart, compare.
+- [ ] If an item is no longer sold, the cart shows the other items and the message "1 item is no longer available".
+  Check: discontinue one product in admin, reorder, read the message.
 ```
 
 The format follows the EARS pattern for unwanted behavior ("If <trigger>, then the system shall

@@ -1,6 +1,6 @@
 ---
 name: wf-plan
-description: Turns a request, issue or ticket into a plan before any code is written - a one-line goal, scope, numbered acceptance criteria that state observable results (error cases written as "If ..., ..."), each with a manual check, assumptions and open questions, and small vertical slices mapped to the criteria. Use when the user asks to plan, scope, break down or estimate work, write or improve acceptance criteria, review a ticket before starting, or says "lên kế hoạch", "viết AC", "tiêu chí nghiệm thu", "chia task", even if they only paste an issue. Not for writing the code (use wyner:wf-implement-feature) or choosing between design options (use /wyner:qg-decide).
+description: Turns a request, issue or ticket into a plan before any code is written - a one-line goal, scope, a checklist of acceptance criteria that state observable results (error cases written as "If ..., ..."), each with a manual check, assumptions and open questions, and small vertical slices mapped to the criteria. Use when the user asks to plan, scope, break down or estimate work, write or improve acceptance criteria, review a ticket before starting, or says "lên kế hoạch", "viết AC", "tiêu chí nghiệm thu", "chia task", even if they only paste an issue. Not for writing the code (use wyner:wf-implement-feature) or choosing between design options (use /wyner:qg-decide).
 compatibility: Claude Code with the wyner wf plugin. Uses the kb and sec plugins when installed. Read-only, it writes no code.
 metadata:
   author: wyner
@@ -33,6 +33,8 @@ installed, use the project's conventions and say so.
 3. Each AC can be checked even without a test (it carries a `Check:` line).
 4. Only what is specific to this issue; anything every issue needs is Definition of Done.
 5. Error cases start with "If": `If <condition>, <observable result>.`
+
+List them as a checklist (`- [ ] <result>`, then a `Check:` line), not as `AC1`, `AC2`.
 
 Details, examples and the AC-or-DoD table: `references/acceptance-criteria.md`.
 
@@ -83,8 +85,8 @@ change the plan are listed with an owner.
 
 ## Examples
 
-**Light.** User pastes: "Customers want to reorder a previous order." Output: goal, AC1–AC4
-(including `If an item is no longer sold, …`), two slices, one question about stock limits. No code.
+**Light.** User pastes: "Customers want to reorder a previous order." Output: goal, a checklist of
+four ACs (including `If an item is no longer sold, …`), two slices, one question about stock limits. No code.
 
 **Deep.** User: "plan the password reset feature, đầy đủ." Output: full template; ACs cover the
 email, token expiry (`If the link is older than 30 minutes, …`), reuse, unknown email (same
