@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "plugins": [
     {
       "name": "wyner",
       "source": "./plugins/wyner",
       "description": "All six wyner plugins in one, under one prefix: /wyner:qg-feature, wyner:wf-plan, wyner:wf-debug, wyner:kb-code, wyner:cr-peer-review, wyner:sec-appsec-review and the rest, plus the guard hooks and the session banner. Install this or the separate plugins (wf, qg, cr, sec, kb, guard), not both.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "development",
       "keywords": [
         "all-in-one",
@@ -29,7 +29,7 @@
       "name": "wf",
       "source": "./plugins/wf",
       "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables, skill map and stack detection loaded every session. Skills: dev-workflow (orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates), plan (goal, acceptance criteria, vertical slices), implement-feature (test-first), debug (root cause and regression test), test (fill gaps, fix flaky tests), refactor (behavior-preserving steps), ship (Conventional Commits, PR description, SemVer release, no AI attribution), pr-followup (group review findings by root cause, push back on low-value ones, simplify, merge main safely, short replies).",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "development",
       "keywords": [
         "workflow",

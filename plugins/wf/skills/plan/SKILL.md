@@ -1,106 +1,95 @@
 ---
 name: plan
-description: Turns a request, issue or ticket into a plan before any code is written - a one-line goal, scope, a checklist of acceptance criteria that state observable results (error cases written as "If ..., ..."), each with a manual check, assumptions and open questions, and small vertical slices mapped to the criteria. Use when the user asks to plan, scope, break down or estimate work, write or improve acceptance criteria, review a ticket before starting, or says "lên kế hoạch", "viết AC", "tiêu chí nghiệm thu", "chia task", even if they only paste an issue. Not for writing the code (use wf:implement-feature) or choosing between design options (use /qg:decide).
+description: Turns a request, issue or ticket into a short spec before any code is written - a one-line goal, scope, an acceptance-criteria checklist of observable results (errors as "If ..., ...") each with a manual check, open questions, and small vertical slices. Use when the user asks to plan, scope, break down or estimate work, write or improve acceptance criteria, review a ticket before starting, or says "lên kế hoạch", "viết AC", "tiêu chí nghiệm thu", "chia task", even if they only paste an issue. Not for writing the code (use wf:implement-feature) or choosing between design options (use /qg:decide).
 compatibility: Claude Code with the wyner wf plugin. Uses the kb and sec plugins when installed. Read-only, it writes no code.
 metadata:
   author: wyner
-  version: 1.1.0
+  version: 1.3.0
 ---
 
 # Plan
 
-Decide what "done" looks like before building it. A plan is worth writing only if the person
-who asked can read the acceptance criteria and say "yes, that's what I want" — and later check
-each one by hand.
+Define "done" before building. The person who asked must be able to read the ACs, agree, and
+later tick each one by hand.
 
-**Paths:** `references/…` is relative to this skill's directory (`${CLAUDE_SKILL_DIR}`).
-`checklists/…` is relative to the plugin root, `${CLAUDE_SKILL_DIR}/../..`. A name like
-`kb:design` is a skill in another wyner plugin: load it with the Skill tool; if it is not
-installed, use the project's conventions and say so.
+**Paths:** `references/…` is relative to `${CLAUDE_SKILL_DIR}`; `checklists/…` to the plugin root
+(`${CLAUDE_SKILL_DIR}/../..`). `kb:design`-style names are skills in other wyner plugins: load
+them with the Skill tool, or use the project's conventions if missing.
 
-## Standards to load
+## Load
 
-- `references/acceptance-criteria.md` — always, before writing a single AC. It holds the five rules.
-- `references/plan-template.md` — the output shape, slice rules and a filled example.
-- `checklists/definition-of-ready.md` — the exit gate; `checklists/definition-of-done.md` — where generic items go.
-- `threat-modeling.md` and `privacy-data.md` in `sec:secure-coding` when the issue adds a service, changes auth, accepts a new kind of input or stores personal data.
-- `architecture.md` in `kb:design` when the issue adds a component, API or data model.
+- `references/acceptance-criteria.md` — always, before the first AC.
+- `references/plan-template.md` — output shape and slice rules.
+- `checklists/definition-of-ready.md` (exit gate), `checklists/definition-of-done.md` (generic items).
+- `threat-modeling.md`, `privacy-data.md` in `sec:secure-coding` — new service, auth, input type or personal data.
+- `architecture.md` in `kb:design` — new component, API or data model.
 
-## The five rules for acceptance criteria
+## AC rules
 
-1. Write the result, not how to build it.
-2. The result is easy to observe.
-3. Each AC can be checked even without a test (it carries a `Check:` line).
-4. Only what is specific to this issue; anything every issue needs is Definition of Done.
-5. Error cases start with "If": `If <condition>, <observable result>.`
+1. Result, not implementation.
+2. Observable: say where to look.
+3. Checkable by hand: one `Check:` line.
+4. Specific to this issue; generic items go to the DoD.
+5. Errors: `If <condition>, <result>.`
 
-List them as a checklist (`- [ ] <result>`, then a `Check:` line), not as `AC1`, `AC2`.
+Write them as a checklist (`- [ ] …`), never `AC1`, `AC2`.
 
-Details, examples and the AC-or-DoD table: `references/acceptance-criteria.md`.
+## Keep it short
+
+A spec is read, not studied.
+
+- One line per AC, about 15 words. One line per Check.
+- No prose paragraphs, no background the issue already says, no restated rules.
+- Drop empty sections. No "N/A".
+- Light plan fits on one screen.
 
 ## Depth
 
-| | Light (default) | Deep (asked for, or a large or risky issue) |
+| | Light (default) | Deep (asked, or large or risky) |
 |---|---|---|
-| Output | Goal, ACs with Check lines, 1–3 slices, in the chat | The full template, written to a file if the user wants one |
-| Questions | Only those that block slice 1 | All open questions, each with an owner |
-| Gate | Definition of Ready "Always" items | The whole Definition of Ready |
+| Output | Goal, ACs, 1–3 slices, in chat | Full template, to a file if wanted |
+| Questions | Only those blocking slice 1 | All, each with an owner |
+| Gate | DoR "Always" items | Whole DoR |
 
 ## Steps
 
-1. **Read the issue and the code it touches.** Restate the goal as a result in one line. Find the
-   screens, endpoints, jobs and data involved (Grep, Read) so the ACs name real places to observe.
-2. **Draft the ACs.** Normal behavior first, then one `If …, …` per error, invalid input, missing
-   permission, empty state, limit and timeout that matters for this issue. One result per AC.
-3. **Check every AC** against the table in `references/acceptance-criteria.md`. Rewrite or move to
-   the DoD until each passes all five rules. Add a `Check:` line to each.
-4. **List assumptions and questions.** State assumptions so they can be corrected. Ask only a
-   question whose answer changes an AC or the slices; give your recommended answer with it.
-5. **Slice.** Vertical, small, ordered by dependency then risk; every AC in exactly one slice.
-   Count the packages or layers the change touches. Three or more → propose one stacked PR per
-   group that can merge alone (see Troubleshooting).
-6. **Flag risks** that need more than a normal review (auth, personal data, money, migration,
-   public API) and say whether a threat model, design doc or ADR is needed.
-7. **Gate.** Check the Definition of Ready items for this depth; report what is missing.
-8. **Hand over.** Output with `references/plan-template.md`. Write no code. When the user approves,
-   the next step is `wf:implement-feature` for slice 1.
+1. **Read** the issue and the code it touches. Goal = one result line.
+2. **Draft ACs.** Happy path, then one `If …` per error, bad input, no permission, empty state,
+   limit or timeout that matters here.
+3. **Check** each AC against the five rules; rewrite or move to the DoD.
+4. **Questions:** only those that change an AC or a slice, each with your recommended answer.
+5. **Slice:** vertical, small, ordered by dependency then risk; each AC in exactly one slice.
+   3+ packages or layers → propose stacked PRs.
+6. **Flag risks** (auth, personal data, money, migration, public API) and whether a threat
+   model, design doc or ADR is needed.
+7. **Gate** on the DoR for this depth; name what is missing.
+8. **Hand over** with the template. No code. Next: `wf:implement-feature` for slice 1.
 
-## Rules of the road
+## Rules
 
-- Write the plan by `writing-style.md` in `kb:ops`: short lines, no filler, one result per AC.
-
-- No solution words in the goal or the ACs (table, endpoint name, class, library) unless the
-  issue is itself about that interface, such as a public API contract.
-- Numbers only when this issue sets them (a time limit, a size); otherwise leave them to the DoD
-  or the project's standards.
-- Don't invent requirements. An AC the issue does not support goes under Questions.
-- A bug report gets ACs too: the corrected behavior, plus `If` cases for the conditions that
-  triggered the bug.
+- Style: `writing-style.md` in `kb:ops`.
+- No solution words (table, endpoint, class, library) unless the issue is that interface.
+- Numbers only when this issue sets them.
+- Don't invent requirements; unsupported ACs go under Questions.
+- Bug reports get ACs too: the fixed behavior plus `If` cases for the trigger.
 
 ## Quality gate
 
-Every AC passes the five rules and has a Check line. Every AC is in exactly one slice, and every
-slice delivers at least one AC. Generic items are in the DoD, not the ACs. Open questions that
-change the plan are listed with an owner.
+Every AC passes the five rules, fits one line and has a Check. Each AC is in one slice; each
+slice delivers one or more. Generic items are in the DoD.
 
 ## Examples
 
-**Light.** User pastes: "Customers want to reorder a previous order." Output: goal, a checklist of
-four ACs (including `If an item is no longer sold, …`), two slices, one question about stock limits. No code.
+**Light.** "Customers want to reorder a previous order." → goal, 4 ACs (one `If an item is no
+longer sold, …`), 2 slices, 1 question on stock limits.
 
-**Deep.** User: "plan the password reset feature, đầy đủ." Output: full template; ACs cover the
-email, token expiry (`If the link is older than 30 minutes, …`), reuse, unknown email (same
-message as a known one); threat model flagged as required; four slices; DoR checked.
+**Deep.** "plan password reset, đầy đủ." → full template; ACs for email, expiry (`If the link is
+older than 30 minutes, …`), reuse, unknown email; threat model required; 4 slices.
 
 ## Troubleshooting
 
-- **The issue is a solution ("add a Redis cache").** Ask for, or infer and state, the result it is
-  meant to achieve, and write the ACs for that result.
-- **An AC can only be observed in the database.** Find the user-visible effect (a screen, a
-  response, an export) or an operator-visible one (admin page, metric); if none exists, ask
-  whether one is needed.
-- **Too many ACs (more than about 8).** The issue is too big: propose splitting it into issues.
-- **The change touches three or more packages or layers** (contract, worker, db, UI…). Propose
-  stacked PRs, one per layer that can merge alone, for example (a) worker and db write the view,
-  (b) the contract adds the record, (c) the console page reads it. One wide PR reviews slowly,
-  conflicts with main on every merge, and each merge risks dropping something.
+- **Issue is a solution ("add Redis").** Write ACs for the result it should achieve.
+- **Only visible in the DB.** Find a user- or operator-visible effect; none → ask.
+- **More than ~8 ACs.** Too big: propose splitting the issue.
+- **3+ packages or layers.** One stacked PR per part that merges alone, e.g. (a) worker + db,
+  (b) contract, (c) UI. Wide PRs review slowly and conflict on every merge.
