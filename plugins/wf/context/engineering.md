@@ -43,6 +43,7 @@ surrounding code win over every default here.
 |---|---|
 | Principles, naming, structure, errors, testing, language style (Python, TypeScript, Rust) | `kb:code` |
 | Architecture, design and cloud patterns, Well-Architected, API design, database, performance | `kb:design` |
+| UI: text, type, spacing, color, icons, motion, DESIGN.md, "unslop" | `kb:ui` |
 | CI/CD, Docker, IaC, logging/metrics/tracing, dependencies, git/commits/PRs, docs and templates | `kb:ops` |
 | Auth, input handling, secrets, crypto, privacy, supply chain, threat model | `sec:secure-coding` |
 | Plan work, write acceptance criteria, slice an issue | `wf:plan` |

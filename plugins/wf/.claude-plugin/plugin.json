@@ -1,7 +1,7 @@
 {
   "name": "wf",
   "displayName": "Workflow",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Senior engineering workflow: light-by-default depth rule, non-negotiables, skill map and stack detection loaded every session. Skills: dev-workflow (orchestrates feature, bugfix, refactor, hotfix and infra paths with evidence-based gates), plan (goal, acceptance criteria, vertical slices), implement-feature (test-first), debug (root cause and regression test), test (fill gaps, fix flaky tests), refactor (behavior-preserving steps), ship (Conventional Commits, PR description, SemVer release, no AI attribution), pr-followup (group review findings by root cause, push back on low-value ones, simplify, merge main safely, short replies).",
   "author": {
     "name": "wyner (hoangducbach)",

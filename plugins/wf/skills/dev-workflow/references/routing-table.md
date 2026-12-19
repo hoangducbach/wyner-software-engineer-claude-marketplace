@@ -17,6 +17,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Design, RFC, ADR | `kb:design` + `/qg:decide --adr` | — | `architecture.md`, `design-patterns.md`, `cloud-design-patterns.md`, `well-architected.md`, `api-design.md`, `database.md` |
 | Choose between 2–4 options | `/qg:decide` | runs its own subagent | `qg` weights and knock-out rules |
 | Build a feature test-first | `wf:implement-feature` | — | `kb:code` (`testing.md`, language file); `input-output.md` in `sec:secure-coding` |
+| Build or review a screen, component or stylesheet | `kb:ui` | — | `ui.md`, `slop-review.md`, the project's `DESIGN.md` |
 | Write or extend tests, fix flaky tests | `wf:test` | — | `testing.md` in `kb:code` |
 | Restructure without behavior change | `wf:refactor` | — | `principles.md`, `code-structure.md` in `kb:code` |
 | Find a bug's cause and fix it | `wf:debug` | — | `testing.md` in `kb:code`; `logging-observability.md` in `kb:ops` |

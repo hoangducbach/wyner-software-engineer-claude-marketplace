@@ -17,6 +17,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Design, RFC, ADR | `wyner:kb-design` + `/wyner:qg-decide --adr` | — | `architecture.md`, `design-patterns.md`, `cloud-design-patterns.md`, `well-architected.md`, `api-design.md`, `database.md` |
 | Choose between 2–4 options | `/wyner:qg-decide` | runs its own subagent | `qg` weights and knock-out rules |
 | Build a feature test-first | `wyner:wf-implement-feature` | — | `wyner:kb-code` (`testing.md`, language file); `input-output.md` in `wyner:sec-secure-coding` |
+| Build or review a screen, component or stylesheet | `wyner:kb-ui` | — | `ui.md`, `slop-review.md`, the project's `DESIGN.md` |
 | Write or extend tests, fix flaky tests | `wyner:wf-test` | — | `testing.md` in `wyner:kb-code` |
 | Restructure without behavior change | `wyner:wf-refactor` | — | `principles.md`, `code-structure.md` in `wyner:kb-code` |
 | Find a bug's cause and fix it | `wyner:wf-debug` | — | `testing.md` in `wyner:kb-code`; `logging-observability.md` in `wyner:kb-ops` |

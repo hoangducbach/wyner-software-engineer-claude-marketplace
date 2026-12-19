@@ -43,6 +43,7 @@ surrounding code win over every default here.
 |---|---|
 | Principles, naming, structure, errors, testing, language style (Python, TypeScript, Rust) | `wyner:kb-code` |
 | Architecture, design and cloud patterns, Well-Architected, API design, database, performance | `wyner:kb-design` |
+| UI: text, type, spacing, color, icons, motion, DESIGN.md, "unslop" | `wyner:kb-ui` |
 | CI/CD, Docker, IaC, logging/metrics/tracing, dependencies, git/commits/PRs, docs and templates | `wyner:kb-ops` |
 | Auth, input handling, secrets, crypto, privacy, supply chain, threat model | `wyner:sec-secure-coding` |
 | Plan work, write acceptance criteria, slice an issue | `wyner:wf-plan` |

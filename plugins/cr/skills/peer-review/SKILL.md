@@ -4,7 +4,7 @@ description: Senior code review of a diff, branch, set of files or local change 
 compatibility: Claude Code with the wyner cr plugin. Uses the kb and sec plugins when installed. Needs git and python3. Read-only, it never edits the code under review.
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Peer review
@@ -21,6 +21,7 @@ hurt the people who maintain it next.
 - `references/code-review-standard.md`: what to look for and the severity labels.
 - The language rule for the files in the diff (`languages/<lang>.md` in skill `kb:code`). It usually loads on its own when you read the file.
 - `testing.md` (skill `kb:code`) if the diff has tests or should have.
+- `slop-review.md` (skill `kb:ui`) when the diff touches UI files (`.tsx`, `.vue`, `.css`, …): the UI pass, checked against the project's `DESIGN.md`.
 - `security-review-checklist.md` (skill `sec:secure-coding`) for the quick security pass. A deep security review is `sec:appsec-review`.
 - `references/severity-levels.md` before assigning a severity or verdict, `references/review-standards.md` for the standards behind the scale, `references/review-checklist.md` in deep mode, `references/comment-examples.md` when unsure how to word a finding, and `references/review-output-template.md` for the report shape.
 
@@ -54,7 +55,7 @@ Default to **light**: the user wants the important problems, not an audit.
    run something, say so in the report rather than skipping silently.
 5. **Read every changed line in context.** Open the whole function or file, not just the hunk. Read
    the tests alongside the code: do they fail if the code is wrong?
-6. **Review in priority order**: design, functionality, complexity, tests, security (quick pass),
+6. **Review in priority order**: design, functionality, complexity, tests, security (quick pass), UI pass (if UI files changed),
    naming, comments, style, docs. Spend your attention on the top of the list; don't comment on
    formatting a tool would fix.
 7. **Write findings** with `references/review-output-template.md`. Each one has a label, `file:line`,

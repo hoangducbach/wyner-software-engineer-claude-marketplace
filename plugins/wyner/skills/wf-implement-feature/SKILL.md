@@ -4,7 +4,7 @@ description: Implements a feature or behavior change test-first (red, green, ref
 compatibility: Claude Code with the wyner wf plugin. Uses the kb, cr, sec and qg plugins when installed. Needs git and python3.
 metadata:
   author: wyner
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Implement a feature
@@ -19,6 +19,7 @@ it, and a test you have seen fail for the right reason is the only kind you can 
 
 - The language rule for the files you will touch (`languages/<lang>.md` in skill `wyner:kb-code`; `python3 "${CLAUDE_SKILL_DIR}/../../scripts/detect_stack.py"` lists which apply). It also names the formatter, linter and test commands.
 - `testing.md` (skill `wyner:kb-code`) for how to structure tests.
+- UI work: the project's `DESIGN.md` and `ui.md` (skill `wyner:kb-ui`); run the delete round of `slop-review.md` before showing a screen.
 - `design-patterns.md` (skill `wyner:kb-design`) only if you're choosing a structure (strategy, repository, adapter).
 - `input-output.md` (skill `wyner:sec-secure-coding`) whenever the feature accepts input or touches files, queries or URLs; `auth-session.md` (skill `wyner:sec-secure-coding`) when it involves identity or permissions; `secure-coding.md` (skill `wyner:sec-secure-coding`) for the quick check at the end.
 - `references/tdd-loop.md` the first time you start the loop, or when a step is hard (no tests exist, tests are slow, the code is tightly coupled).

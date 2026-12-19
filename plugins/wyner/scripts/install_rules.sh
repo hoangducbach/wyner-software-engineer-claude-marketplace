@@ -35,6 +35,7 @@ kb-code/references/languages/rust.md
 kb-design/references/api-design.md
 kb-design/references/database.md
 kb-ops/references/devops.md
+ui/references/ui.md
 "
 
 added=0; updated=0; same=0; skipped=0
@@ -43,7 +44,7 @@ for rel in $FILES; do
   src="$KB/skills/$rel"
   out="$DEST/$(basename "$rel")"
   # Plugin-relative links become skill names, which resolve wherever the plugin is installed.
-  sed -E 's#`skills/kb-(code|design|ops)/(references|templates)/([A-Za-z0-9_./-]+)`#`\3` (skill `wyner:kb-\1`)#g' "$src" > "$tmp"
+  sed -E 's#`skills/(code|design|ops|ui)/(references|templates)/([A-Za-z0-9_./-]+)`#`\3` (skill `kb:\1`)#g' "$src" > "$tmp"
   if [ ! -e "$out" ]; then
     echo "  add     $out"; added=$((added + 1))
   elif cmp -s "$tmp" "$out"; then
