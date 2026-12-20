@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "plugins": [
     {
       "name": "wyner",
       "source": "./plugins/wyner",
       "description": "All six wyner plugins in one, under one prefix: /wyner:qg-feature, wyner:wf-plan, wyner:wf-debug, wyner:kb-code, wyner:cr-peer-review, wyner:sec-appsec-review and the rest, plus the guard hooks and the session banner. Install this or the separate plugins (wf, qg, cr, sec, kb, guard), not both.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "development",
       "keywords": [
         "all-in-one",
@@ -81,8 +81,8 @@
     {
       "name": "kb",
       "source": "./plugins/kb",
-      "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ui (UI rules against AI slop, slop review, DESIGN.md template), kb:ops (CI/CD, observability, dependencies, git, docs, writing style with Vale, templates). kb:init installs the rules into a project, on its own when they are missing.",
-      "version": "1.4.0",
+      "description": "Software engineering knowledge Claude looks up while coding: kb:code (principles, naming, errors, testing, Python/TypeScript/Rust style), kb:design (architecture, patterns, cloud patterns, Well-Architected, API, database, performance), kb:ui (UI rules against AI slop, slop review, DESIGN.md template, outside resource map), kb:ops (CI/CD, observability, dependencies, git, docs, writing style with Vale, templates). kb:init installs the rules into a project, on its own when they are missing.",
+      "version": "1.5.0",
       "category": "development",
       "keywords": [
         "knowledge",

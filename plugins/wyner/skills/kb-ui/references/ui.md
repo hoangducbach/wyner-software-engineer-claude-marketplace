@@ -71,7 +71,8 @@ Neutrals carry the hierarchy in steps.
 
 ## 5. One icon set
 
-**Rule:** one icon set, the one `DESIGN.md` names. No hand-drawn SVG icons next to it, no
+**Rule:** one icon set, the one `DESIGN.md` names (for example Lucide or Iconsax; see
+`resources.md`). No hand-drawn SVG icons next to it, no
 second set for "just this one".
 
 - Icon beside text: no larger than the text's cap height (arrows included).
@@ -108,4 +109,4 @@ decoration. No scroll-reveal on content the user came for.
 
 WCAG 2.2 (1.4.3 contrast, 2.5.8 target size, 2.3.3 animation from interactions); Material Design
 3 and Apple HIG (type scale, spacing, motion durations); Gestalt principle of proximity; Hewar
-Saber, "How I unslop design".
+Saber, "How I unslop design"; outside sources: `resources.md`.

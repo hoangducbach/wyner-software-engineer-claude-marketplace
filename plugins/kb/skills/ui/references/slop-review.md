@@ -14,6 +14,8 @@ reasons: `ui.md`.
 | Section separators between already-spaced blocks | Delete |
 | Pulse, ping or glow on things that are not live | Delete |
 | Scroll-reveal on main content | Delete |
+| Library effect (glow, orb, gooey, WebGL) in product UI that `DESIGN.md` doesn't allow | Delete |
+| Gradient or stock background behind dense content | Delete or move to marketing art |
 
 ## Round 2: fix
 
@@ -29,6 +31,7 @@ reasons: `ui.md`.
 | Icon bigger than adjacent text; tiny icon-only button | Cap-height icon; 24 × 24 px hit area |
 | Vague token names (`quiet`, `soft`, `subtle-2`) | Role names (`button-hover`) |
 | Best-case sample data only | Add empty, overflow and error states |
+| A state the Checklist Design list for this component expects is missing | Add it |
 | State change with no feedback | Short eased transition, reduced-motion safe |
 
 ## Severity in review

@@ -26,7 +26,7 @@
 
 ## Icons
 
-- Set: <Phosphor Regular>. No other sets, no hand-drawn SVGs.
+- Set: <Lucide | Iconsax Linear | Phosphor Regular>, stroke <1.5>. No other sets, no hand-drawn SVGs.
 - Size: <16 beside 14–16 text · 20 in icon-only buttons>. Hit area ≥ 24 × 24.
 
 ## Text
@@ -38,6 +38,12 @@
 
 - Duration: <150 ms> UI feedback, <250 ms> panels. Easing: <ease-out>.
 - Only on state change. Respect `prefers-reduced-motion`.
+
+## References
+
+- Screens we follow: <Mobbin / Recent links, one line each on what to take>.
+- Allowed outside parts: <affectUI components X, Y> · <none>.
+- Backgrounds and effects: <marketing pages only, from Backgrounds Supply / Gradient Lab> · <none>.
 
 ## Data
 
