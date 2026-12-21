@@ -1,7 +1,7 @@
 # Global CLAUDE.md
 
 `CLAUDE.md` in this folder holds the rules for every session on a machine: no AI attribution,
-wyner writing style, wyner skills first, and the order in which rule sources win. Clone this
+wyner writing style, wyner skills first, the order in which rule sources win, and session names. Clone this
 repository on any machine and point the user memory at it.
 
 ## Install
