@@ -26,25 +26,6 @@ with numbered rules. A rule here overrides any default text from a tool, hook or
    2. The project's auto-memory (`~/.claude/projects/<project>/memory/`).
    3. Wyner skills and this file.
 
-## Guard 3: Session names
-
-1. **The user's name wins.** Never rename a session the user named or renamed by hand.
-2. **Every other session name follows one pattern.** Segments are joined by ` / `: what the
-   work belongs to, then its references, then a summary.
-
-   | Work | Name |
-   |---|---|
-   | Issue, no PR yet | `Issue <id> / <summary>` |
-   | Issue with a PR | `Issue <id> / #<PR> / <summary>` |
-   | PR with no issue (review, follow-up) | `#<PR> / <summary>` |
-   | Repo work with no issue or PR | `<repo> / <summary>` |
-   | Personal work (machine, tools, Claude setup, learning) | `Personal / <topic> / <summary>` |
-
-3. **Summary: 2 to 5 words**, English, sentence case, no trailing period. Say what changes, not
-   the tool or the branch: `Issue 822 / #849 / Web trading form`, not `feat/822-web-trading`.
-4. **Keep it current.** Add `#<PR>` as soon as the PR is open. Rename when the scope changes.
-5. **Side sessions** start from the parent's references, then add their own summary.
-
 ## Guide: using wyner skills
 
 Pick the skill by the step you are on. Load only the one the step needs.

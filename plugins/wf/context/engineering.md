@@ -67,6 +67,28 @@ Everything written for people (plans, reviews, PRs, commits, docs, replies) foll
 voice; lists and tables over paragraphs; concrete numbers and names; say it once; no filler, no
 hedging, no praise padding.
 
+## Session names
+
+When you can name a session (this one or one you start), use the first row that fits:
+
+| Work | Name |
+|---|---|
+| Production incident | `Incident / <system> / <summary>` |
+| Reviewing someone else's PR | `Review #<PR> / <summary>` |
+| Issue or ticket | `Issue <id> / <summary>`, then `Issue <id> / #<PR> / <summary>` once a PR is open |
+| Own PR, no issue | `#<PR> / <summary>` |
+| Repo work, no issue or PR (release, chore) | `<repo> / <summary>` |
+| Question or research, no code change | `Research / <topic> / <summary>` |
+| Personal (machine, tools, Claude setup, learning) | `Personal / <topic> / <summary>` |
+
+- **A name the user gave stays.** Never rename that session, unless the user asks.
+- **Summary:** 2 to 5 words, English, sentence case. Say what changes, not the branch or the tool:
+  `Issue 822 / #849 / Web trading form`, not `feat/822-web-trading`.
+- **Several issues or PRs:** one segment, `#912, #914`. More than two: the newest and a count, `#935 +2`.
+- **Other trackers** keep their own key: `ENG-123 / <summary>`. A reference from another repo names it: `api#849`.
+- **Keep it current:** rename when a PR opens or the scope changes, not for every step.
+- **A session started from another** takes the parent's issue unless it has its own, and its own summary.
+
 ## Done means
 
 Acceptance criteria covered by tests (a bug gets a regression test); format, lint, type check and

@@ -4,7 +4,7 @@ Makes Claude work like a disciplined senior engineer, light by default.
 
 - **Every session** (SessionStart hook): the depth rule (light by default, deep on "thorough",
   "production-ready", "kỹ", "đầy đủ"), the non-negotiables, the core principles, a map of which
-  wyner skill to load for which question, and the detected stack with the project's own lint
+  wyner skill to load for which question, how to name sessions, and the detected stack with the project's own lint
   and test commands.
 - **`/wf:dev-workflow`** classifies the task (feature, bugfix, refactor, hotfix, infra), runs only
   the phases it needs, and reports each gate with evidence. In deep mode it hands review to the
