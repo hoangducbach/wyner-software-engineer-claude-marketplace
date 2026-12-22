@@ -4,10 +4,12 @@
 Usage:
   wyner_config.py show
   wyner_config.py set <setting> <value> [--scope user|project|local]
+  wyner_config.py set guard <mode> --all    also clears the modes of single hooks
   wyner_config.py reset <setting> [--scope user|project|local]
 
 Settings: `guard` (all safety hooks), `guard.bash|secrets|commit|pr|files` (one hook; follows `guard`
-until set), `permissions` (the recommended deny rules), `commit-lint`, `format`.
+until set), `permissions` (the recommended deny rules), `commit-lint`, `format`,
+`session-names` (`on`, `off`, or your own pattern such as '<repo> / <summary>').
 Scopes: user = ~/.claude/settings.json (default), project = .claude/settings.json (shared with the
 team), local = .claude/settings.local.json (this machine only). The narrowest scope wins.
 
@@ -43,6 +45,7 @@ VARIABLES = {  # setting → (environment variable, allowed values)
     **{name: (HOOK_VARIABLES[hook], GUARD_MODES) for name, (hook, _) in HOOKS.items()},
     "commit-lint": ("WORKFLOW_COMMIT_LINT", ("on", "off")),
     "format": ("WYNER_FORMAT_ON_EDIT", ("on", "off")),
+    "session-names": ("WYNER_SESSION_NAMES", ("on", "off")),
 }
 PERMISSION_VALUES = ("none", "recommended")
 RECOMMENDED = json.loads((PLUGIN_ROOT / "settings.recommended.json").read_text(encoding="utf-8"))["permissions"]["deny"]
@@ -50,6 +53,17 @@ RECOMMENDED = json.loads((PLUGIN_ROOT / "settings.recommended.json").read_text(e
 
 class ConfigError(Exception):
     pass
+
+
+def check_value(setting: str, value: str) -> None:
+    allowed = PERMISSION_VALUES if setting == "permissions" else VARIABLES[setting][1]
+    if value in allowed:
+        return
+    if setting == "session-names":
+        if "<summary>" in value and len(value) <= 200 and value.isprintable() and "`" not in value:
+            return
+        raise ConfigError("session-names takes on, off, or a one-line pattern with <summary>, up to 200 characters")
+    raise ConfigError(f"{setting} takes {', '.join(allowed)}, not {value!r}")
 
 
 def settings_file(scope: str, project: Path) -> Path:
@@ -135,7 +149,8 @@ def show(project: Path) -> None:
         return found
 
     abouts = {"guard": "all safety hooks: " + ", ".join(GUARD_MODES), **{name: about for name, (_, about) in HOOKS.items()},
-              "commit-lint": "Conventional Commits check: on, off", "format": "format a file after an edit: on, off"}
+              "commit-lint": "Conventional Commits check: on, off", "format": "format a file after an edit: on, off",
+              "session-names": "how Claude names sessions: on, off, or your own pattern"}
     for name, (variable, values) in VARIABLES.items():
         found = find(variable)
         if found:
@@ -175,6 +190,7 @@ def main() -> int:
         sub.add_argument("setting", choices=[*VARIABLES, "permissions"])
         if command == "set":
             sub.add_argument("value")
+            sub.add_argument("--all", action="store_true", help="with guard: every hook follows this mode")
         sub.add_argument("--scope", choices=SCOPES, default="user")
     args = parser.parse_args()
     project = args.project.resolve()
@@ -184,20 +200,24 @@ def main() -> int:
             show(project)
             return 0
         value = getattr(args, "value", None)
-        allowed = PERMISSION_VALUES if args.setting == "permissions" else VARIABLES[args.setting][1]
-        if args.command == "set" and value not in allowed:
-            raise ConfigError(f"{args.setting} takes {', '.join(allowed)}, not {value!r}")
+        every_hook = getattr(args, "all", False)
+        if args.command == "set":
+            check_value(args.setting, value)
+        if every_hook and args.setting != "guard":
+            raise ConfigError("--all works only with guard")
 
         path = settings_file(args.scope, project)
         broader = [load(settings_file(s, project)) for s in SCOPES[:SCOPES.index(args.scope)]]
         data = load(path)
         new = changed(data, args.setting, value)
+        for hook_setting in HOOKS if every_hook else ():
+            new = changed(new, hook_setting, None)
         if new == data:
             print(f"Nothing to change in {path}")
             return 0
         losses = lowered([*broader, data], [*broader, new])
         command = ["python3", os.path.abspath(__file__), "--project", str(project), args.command, args.setting,
-                   *([value] if value else []), "--scope", args.scope]
+                   *([value] if value else []), *(["--all"] if every_hook else []), "--scope", args.scope]
         if losses and not confirmed_by_person(losses, command):
             return 3
         save(path, new)

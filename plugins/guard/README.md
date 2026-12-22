@@ -33,7 +33,8 @@ One hook can differ from the rest: `WYNER_GUARD_BASH`, `WYNER_GUARD_SECRETS`, `W
 ## `/guard:setup`
 
 Shows and changes every wyner setting: the hooks above, the permission deny rules, the commit check,
-the formatter, a project's Quality Gate overrides and its coding rules. Only you can start it. A
+the formatter, how sessions are named, a project's Quality Gate overrides and its coding rules. Only you can start it.
+`/guard:setup allow all` lets every hook step aside. A
 change that lowers protection is refused until you confirm it in a terminal, so Claude cannot turn
 its own guard off through it.
 

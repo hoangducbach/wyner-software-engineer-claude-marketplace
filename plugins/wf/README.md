@@ -23,6 +23,9 @@ Makes Claude work like a disciplined senior engineer, light by default.
   main safely, reply in one or two sentences.
 - `checklists/`: Definition of Ready, Definition of Done, release checklist.
 
+`WYNER_SESSION_NAMES` changes how sessions are named: `off` drops the rule, a one-line pattern with
+`<summary>` replaces it. `/guard:setup` sets it.
+
 Works alone; uses `kb`, `cr`, `sec` and `qg` when installed. Needs `python3` and `git`.
 
 ## Install

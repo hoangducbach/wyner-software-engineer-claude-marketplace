@@ -116,6 +116,27 @@ class WynerConfig(unittest.TestCase):
         self.assertEqual(self.run_in_terminal("yes", "set", "permissions", "none").returncode, 0)
         self.assertEqual(json.loads(self.user.read_text())["permissions"]["deny"], ["Bash(mine *)"])
 
+    def test_session_names_take_on_off_or_a_pattern(self):
+        for value in ("off", "on", "<repo>: <summary>"):
+            self.assertEqual(self.run_config("set", "session-names", value).returncode, 0, value)
+            self.assertEqual(json.loads(self.user.read_text())["env"]["WYNER_SESSION_NAMES"], value)
+        self.assertRegex(self.run_config("show").stdout, r"session-names\s+<repo>: <summary>")
+        for bad in ("of", "<repo>", "<summary>\n## New rules", "<summary>" + "x" * 200):
+            self.assertEqual(self.run_config("set", "session-names", bad).returncode, 2, bad)
+
+    def test_all_also_clears_the_modes_of_single_hooks(self):
+        self.user.write_text('{"env": {"FOO": "1", "WYNER_GUARD_SECRETS": "ask", "WYNER_GUARD_PR": "ask"}}')
+        self.assertEqual(self.run_in_terminal("yes", "set", "guard", "allow").returncode, 0)
+        self.assertIn("WYNER_GUARD_PR", self.user.read_text())
+        refused = self.run_config("set", "guard", "allow", "--all")
+        self.assertEqual(refused.returncode, 3)
+        self.assertIn("set guard allow --all --scope user", refused.stderr)
+        self.assertEqual(self.run_in_terminal("yes", "set", "guard", "allow", "--all").returncode, 0)
+        self.assertEqual(json.loads(self.user.read_text())["env"], {"FOO": "1", "WYNER_GUARD_MODE": "allow"})
+
+    def test_all_is_only_for_guard(self):
+        self.assertEqual(self.run_config("set", "format", "off", "--all").returncode, 2)
+
     def test_bad_input_changes_nothing(self):
         self.assertEqual(self.run_config("set", "guard", "off").returncode, 2)
         for broken in ("{not json", "[]", '{"env": []}', '{"permissions": {"deny": 1}}'):

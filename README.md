@@ -67,7 +67,8 @@ want it.
 ## Settings
 
 Type `/wyner:setup` (`/guard:setup` with the separate plugins) to see and change everything: each
-safety hook, permission deny rules, commit check, formatter, Quality Gate overrides, coding rules.
+safety hook, permission deny rules, commit check, formatter, session names, Quality Gate overrides,
+coding rules.
 A change that lowers protection is confirmed by you in a terminal. What it writes:
 
 - `env` and `permissions.deny` in a Claude Code settings file (user, project or local).
