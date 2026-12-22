@@ -25,9 +25,11 @@ not both: with both, every skill appears twice and every hook runs twice.
 | `sec:appsec-review`, `sec:secure-coding` | `wyner:sec-appsec-review`, `wyner:sec-secure-coding` |
 | `kb:code`, `kb:design`, `kb:ui`, `kb:ops`, `kb:init` | `wyner:kb-code`, `wyner:kb-design`, `wyner:kb-ui`, `wyner:kb-ops`, `wyner:kb-init` |
 | agents `cr:code-reviewer`, `sec:security-auditor` | `wyner:code-reviewer`, `wyner:security-auditor` |
+| `/guard:setup` | `/wyner:setup` |
 | `guard` hooks, `wf` session banner | included |
 
-The skills trigger on their own exactly as the separate ones do; only the `qg` commands are typed.
+The skills trigger on their own exactly as the separate ones do; only the `qg` commands and
+`/wyner:setup` are typed.
 
 ## Maintenance
 

@@ -17,7 +17,8 @@ tools/test_*.py                     tests for plugin scripts, run by check.py
 tools/build_unified.py              builds plugins/wyner from the six plugins
 ```
 
-`plugins/wyner` is generated: every skill becomes `wyner:<plugin>-<skill>` and every
+`plugins/wyner` is generated: every skill becomes `wyner:<plugin>-<skill>` (`guard:setup`, which
+covers every plugin, becomes `wyner:setup`) and every
 cross-reference is rewritten to match. Never edit it by hand. Change the separate plugin, run
 `python3 tools/build_unified.py`, and commit both. `tools/check.py` fails when it is out of date.
 Only its `README.md` and icon are hand-written. Bump the `wyner` version in `marketplace.json`
@@ -70,7 +71,7 @@ Follow Anthropic's guide to building skills and these conventions:
 - `metadata` holds `author: wyner` and `version`.
 - Body under 500 lines; detail goes to `references/`. Say when to read each reference file.
   Anything that must be right every time belongs in a script, not prose.
-- A skill with side effects or a fixed procedure the user starts (`/qg:feature`, `/qg:bug`, `/qg:decide`) sets
+- A skill with side effects or a fixed procedure the user starts (`/qg:feature`, `/qg:bug`, `/qg:decide`, `/guard:setup`) sets
   `disable-model-invocation: true`.
 
 ## Versioning

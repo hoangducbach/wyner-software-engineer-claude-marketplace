@@ -4,7 +4,7 @@
 The six plugins stay the source of truth and keep their short prefixes (`qg:feature`,
 `wf:debug`, `kb:code`). This script copies them into one plugin where every skill is
 `wyner:<plugin>-<skill>` (`wyner:qg-feature`, `wyner:wf-debug`, `wyner:kb-code`) and rewrites
-every cross-reference to match. Never edit plugins/wyner by hand.
+every cross-reference to match. `guard:setup` covers all of them, so it is `wyner:setup`. Never edit plugins/wyner by hand.
 
 Usage:
   python3 tools/build_unified.py           # rebuild plugins/wyner
@@ -25,7 +25,13 @@ PLUGINS = ROOT / "plugins"
 SOURCES = ["wf", "qg", "cr", "sec", "kb", "guard"]
 TARGET = "wyner"
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".yml", ".json", ".txt", ".ini"}
+# Skills that cover the whole marketplace drop the plugin part of their unified name.
+BARE = {("guard", "setup")}
 SKIP = {"README.md", "__pycache__", ".claude-plugin"}
+
+
+def unified(plugin: str, skill: str) -> str:
+    return skill if (plugin, skill) in BARE else f"{plugin}-{skill}"
 
 
 def skill_map() -> dict[str, str]:
@@ -33,7 +39,7 @@ def skill_map() -> dict[str, str]:
     names: dict[str, str] = {}
     for plugin in SOURCES:
         for skill in sorted((PLUGINS / plugin / "skills").glob("*/SKILL.md")):
-            names[f"{plugin}:{skill.parent.name}"] = f"{TARGET}:{plugin}-{skill.parent.name}"
+            names[f"{plugin}:{skill.parent.name}"] = f"{TARGET}:{unified(plugin, skill.parent.name)}"
         for agent in sorted((PLUGINS / plugin / "agents").glob("*.md")):
             names[f"{plugin}:{agent.stem}"] = f"{TARGET}:{agent.stem}"
     return names
@@ -48,7 +54,7 @@ def rewrite(text: str, names: dict[str, str]) -> str:
     for plugin in SOURCES:
         for skill in (PLUGINS / plugin / "skills").glob("*/SKILL.md"):
             name = skill.parent.name
-            text = re.sub(rf"(?<![\w-])skills/{re.escape(name)}/", f"skills/{plugin}-{name}/", text)
+            text = re.sub(rf"(?<![\w-])skills/{re.escape(name)}/", f"skills/{unified(plugin, name)}/", text)
     # kb's installer lists its rule files relative to skills/, and matches them with a regex.
     text = re.sub(r"(?m)^(code|design|ops)/references/", r"kb-\1/references/", text)
     text = text.replace(
@@ -86,7 +92,7 @@ def build(dst: Path) -> None:
                 continue
             if child.name == "skills":
                 for skill in sorted(child.iterdir()):
-                    copy_tree(skill, dst / "skills" / f"{plugin}-{skill.name}", names)
+                    copy_tree(skill, dst / "skills" / unified(plugin, skill.name), names)
             elif child.name == "hooks":
                 copy_tree(child, dst / "hooks", names)
                 spec = json.loads((child / "hooks.json").read_text())

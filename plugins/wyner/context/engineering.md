@@ -54,6 +54,7 @@ surrounding code win over every default here.
 | Review a diff · review a PR with inline comments | `wyner:cr-peer-review` · `wyner:cr-pr-review-message` |
 | Security review | `wyner:sec-appsec-review` |
 | Install or refresh the coding rules in this project | `wyner:kb-init` |
+| Change any wyner setting (hooks, permissions, Quality Gate, rules) | `/wyner:setup` — manual only: suggest it, the user runs it |
 | Pre-merge verdict (feature, bug) or pick between options | `/wyner:qg-feature`, `/wyner:qg-bug`, `/wyner:qg-decide` — manual only: suggest the command, the user runs it |
 
 Load only the skill the task needs. A skill that is not installed: use the project's conventions

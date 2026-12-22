@@ -13,7 +13,7 @@ import re
 import shlex
 import sys
 from contextlib import contextmanager
-from typing import Iterator, List, NamedTuple, NoReturn
+from typing import Iterator, List, Mapping, NamedTuple, NoReturn
 
 SEPARATOR_CHARS = set(";&|\n()")
 MAX_SHELL_DEPTH = 3
@@ -27,17 +27,37 @@ def read_event() -> dict:
     return event if isinstance(event, dict) else {}
 
 
-def guard_mode() -> str:
+GUARD_MODES = ("ask", "block", "allow")
+GUARD_VARIABLE = "WYNER_GUARD_MODE"
+# Each hook can differ from WYNER_GUARD_MODE through its own variable.
+HOOK_VARIABLES = {
+    "guard_bash": "WYNER_GUARD_BASH",
+    "secret_scan": "WYNER_GUARD_SECRETS",
+    "commit_msg_check": "WYNER_GUARD_COMMIT",
+    "pr_text_check": "WYNER_GUARD_PR",
+    "protect_files": "WYNER_GUARD_FILES",
+}
+
+
+def guard_mode(hook: str, variables: Mapping[str, str] = os.environ) -> str:
     """`ask` (default): the user sees a permission prompt with the reason and decides.
-    `block`: the action is refused outright. Set with WYNER_GUARD_MODE in the env block of
-    settings.json, or in the shell that starts Claude Code."""
-    mode = os.environ.get("WYNER_GUARD_MODE", "ask").strip().lower()
-    return mode if mode in ("ask", "block") else "ask"
+    `block`: the action is refused outright.
+    `allow`: the guard steps aside and only tells the user what it let through.
+    Set in the env block of settings.json (scripts/wyner_config.py does it), or in the shell that
+    starts Claude Code. The hook's own variable wins over WYNER_GUARD_MODE; a typo counts as `ask`."""
+    value = variables.get(HOOK_VARIABLES.get(hook, ""), "") or variables.get(GUARD_VARIABLE, "")
+    mode = value.strip().lower()
+    return mode if mode in GUARD_MODES else "ask"
 
 
 def block(hook: str, reason: str, hint: str = "") -> NoReturn:
-    """Stops the tool call for a person to decide (`ask`), or refuses it (`block`)."""
-    if guard_mode() == "ask":
+    """Stops the tool call for a person to decide (`ask`), refuses it (`block`), or lets it go (`allow`)."""
+    mode = guard_mode(hook)
+    if mode == "allow":
+        # No permissionDecision: Claude Code's own permission mode still applies.
+        print(json.dumps({"systemMessage": f"[{hook}] Allowed by your guard setting: {reason}"}))
+        sys.exit(0)
+    if mode == "ask":
         message = f"[{hook}] {reason}"
         if hint:
             message += f"\n{hint}"

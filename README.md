@@ -31,7 +31,7 @@ Inside Claude Code, `/plugin` lists them all under the `wyner` marketplace.
 | **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (PR vs. the ticket's AC, inline comments on the exact file and line), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
 | **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `ui` (UI rules against AI slop, slop review, `DESIGN.md` template, outside resource map), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, writing style + Vale, templates). `kb:init` copies the rules into a project | Loads by itself when relevant; `kb:init` runs by itself in a repo without the rules |
-| **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
+| **`guard`** — safety hooks | `/guard:setup` configures all of wyner. Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
 
 Typical flow for a feature: `wf` keeps the rules in context → `kb` / `sec:secure-coding` answer
 "how should this be done here" while coding → `wf:implement-feature` builds test-first →
@@ -50,7 +50,7 @@ The plugins package the `workflow/` setup from
 | `skills/appsec-review`, `security/`, `scripts/run_scanners.sh` | `sec` |
 | `rules/core`, `rules/languages`, `standards/` (rest), `templates/` | `kb` (`code`, `design`, `ops`) |
 | `hooks/` (except session start), `scripts/check_commit_msg.py` | `guard` (plus new `pr_text_check.py`, `scripts/ai_marks.py`) |
-| `settings.json` permission deny rules | `plugins/guard/settings.recommended.json` (plugins cannot set permissions; copy it) |
+| `settings.json` permission deny rules | `plugins/guard/settings.recommended.json` (plugins cannot set permissions; `/guard:setup` adds it) |
 | `.claude/skills/qg/` | `qg` (split into `qg:feature`, `qg:bug`, `qg:decide`) |
 
 Two things a plugin cannot do the way `install.sh` did, and what replaces them:
@@ -64,7 +64,13 @@ Two things a plugin cannot do the way `install.sh` did, and what replaces them:
 task through its own mode, which conflicts with "light by default"). Add its own marketplace if you
 want it.
 
-## Per-project settings
+## Settings
+
+Type `/wyner:setup` (`/guard:setup` with the separate plugins) to see and change everything: each
+safety hook, permission deny rules, commit check, formatter, Quality Gate overrides, coding rules.
+A change that lowers protection is confirmed by you in a terminal. What it writes:
+
+- `env` and `permissions.deny` in a Claude Code settings file (user, project or local).
 
 - `.claude/qg.yml` — Quality Gate overrides (base branch, constraints for `decide`, privacy law,
   language). Example: `plugins/qg/examples/qg.yml`.
@@ -75,8 +81,8 @@ want it.
 
 Every skill and agent loads on its own when the request matches its description (Claude always
 sees each skill's name and description), and the `wf` session banner adds a map of which skill
-to use for what. The `guard` hooks run on every matching tool call. Only the Quality Gate is
-manual: type `/qg:feature`, `/qg:bug` or `/qg:decide`.
+to use for what. The `guard` hooks run on every matching tool call. The Quality Gate
+and the setup are manual: type `/qg:feature`, `/qg:bug`, `/qg:decide` or `/guard:setup`.
 
 ## One severity scale
 

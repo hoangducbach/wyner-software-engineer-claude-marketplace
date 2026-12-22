@@ -4,7 +4,7 @@
 Formats only when the project already configures a formatter, so it never imposes a style on a
 project that has none. Formats just the edited file, and never runs lint autofixes: those can
 change behavior and belong in a reviewed step. Failures are ignored on purpose; formatting is a
-convenience and must never get in the way of the edit.
+convenience and must never get in the way of the edit. WYNER_FORMAT_ON_EDIT=off turns it off.
 """
 from __future__ import annotations
 
@@ -78,6 +78,8 @@ def format_rust(path: Path, root: Path):
 
 
 def main():
+    if os.environ.get("WYNER_FORMAT_ON_EDIT", "").strip().lower() == "off":
+        return
     try:
         event = read_event()
         raw = (event.get("tool_input") or {}).get("file_path")
