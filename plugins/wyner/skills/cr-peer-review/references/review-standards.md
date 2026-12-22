@@ -16,6 +16,7 @@ and `wyner:qg-*`. Read this when a label is in doubt or when explaining a label 
 |---|---|---|
 | What a reviewer is for | Google Engineering Practices, *Code Review Developer Guide* | Approve when the change improves code health; review in order design → functionality → complexity → tests → naming → comments → style |
 | Review process | IEEE 1028-2008 (software reviews and audits), ISO/IEC 20246:2017 (work product reviews) | Roles (author ≠ reviewer), entry and exit criteria, recorded outcome |
+| PR comment labels | Google Engineering Practices (`Nit`, `FYI`) | `wyner:cr-pr-review-message`; what each label asks of the author is in `severity-levels.md` |
 | Comment wording | Conventional Comments (conventionalcomments.org) | `label (decoration): subject` with blocking / non-blocking |
 | Quality model | ISO/IEC 25010:2023 | Group names and attribute names in `wyner:qg-feature` and `wyner:qg-bug` |
 | Weakness IDs | MITRE CWE, CWE Top 25 | Evidence for bugs and security findings |
@@ -28,14 +29,15 @@ and `wyner:qg-*`. Read this when a label is in doubt or when explaining a label 
 Every wyner review (`wyner:cr-peer-review`, `wyner:cr-pr-review-message`, `wyner:sec-appsec-review`, `wyner:qg-feature`,
 `wyner:qg-bug`) uses the same severities and verdicts. Definitions and examples: `severity-levels.md`.
 
-| Severity | Blocks merge | Conventional Comments | Security tools (CVSS, scanners) |
-|---|---|---|---|
-| **Blocker** | Yes | `issue (blocking)` | Critical, High |
-| **Major** | Usually; author may argue with reasons | `suggestion (blocking)` or `issue (non-blocking)` | Medium |
-| **Minor** | No | `nitpick (non-blocking)` | Low, Informational |
-| **Question** | Until answered | `question` | Needs triage |
+| Severity | Label on a PR | Blocks merge | Conventional Comments | Security tools (CVSS, scanners) |
+|---|---|---|---|---|
+| **Blocker** | Blocker | Yes | `issue (blocking)` | Critical, High |
+| **Major** | Should | Usually; author may argue with reasons | `suggestion (blocking)` or `issue (non-blocking)` | Medium |
+| **Minor** | Nit | No | `nitpick (non-blocking)` | Low, Informational |
+| **Question** | Should, asking to confirm | Until answered | `question` | Needs triage |
+| none (outside this PR) | FYI | No | `note (non-blocking)` | n/a |
 
-| Verdict | When | GitHub review state |
+| Verdict | When | Verdict on a pull request |
 |---|---|---|
 | **BLOCK** | Any Blocker | Request changes |
 | **PASS WITH NOTES** | A Major, or an open Question that could be a Blocker | Comment |

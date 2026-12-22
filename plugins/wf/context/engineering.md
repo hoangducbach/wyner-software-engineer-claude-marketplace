@@ -51,7 +51,7 @@ surrounding code win over every default here.
 | Find a bug's cause and fix it · add or fix tests · restructure safely | `wf:debug` · `wf:test` · `wf:refactor` |
 | Commit, PR, release (only when asked) | `wf:ship` |
 | Open PR: review comments, bot findings, merge main, replies | `wf:pr-followup` |
-| Review a diff · draft a PR review message | `cr:peer-review` · `cr:pr-review-message` |
+| Review a diff · review a PR with inline comments | `cr:peer-review` · `cr:pr-review-message` |
 | Security review | `sec:appsec-review` |
 | Install or refresh the coding rules in this project | `kb:init` |
 | Pre-merge verdict (feature, bug) or pick between options | `/qg:feature`, `/qg:bug`, `/qg:decide` — manual only: suggest the command, the user runs it |

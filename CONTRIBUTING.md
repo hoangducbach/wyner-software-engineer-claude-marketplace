@@ -13,6 +13,7 @@ plugins/<name>/
   skills/<skill>/references/        knowledge used by that skill only
   agents/, hooks/hooks.json, scripts/, checklists/, context/   when the plugin needs them
 tools/check.py                      repository checks
+tools/test_*.py                     tests for plugin scripts, run by check.py
 tools/build_unified.py              builds plugins/wyner from the six plugins
 ```
 

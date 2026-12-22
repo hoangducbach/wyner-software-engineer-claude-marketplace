@@ -28,7 +28,7 @@ Inside Claude Code, `/plugin` lists them all under the `wyner` marketplace.
 |---|---|---|
 | **`wf`** — workflow | Every session: depth rule, non-negotiables, principles, skill map, detected stack. Skills: `dev-workflow` (classify → lightest safe path → gates with evidence), `plan`, `implement-feature` (test-first), `debug`, `test`, `refactor`, `ship`, `pr-followup` (review rounds after the PR is open). Checklists: DoR, DoD, release | `/wf:dev-workflow`, or just ask; it triggers on "build / fix / ship …" |
 | **`qg`** — quality gate | Pre-merge verdict on fixed scales mapped to ISO/IEC 25010, OWASP, CWE; or one decision among 2–4 options (ATAM-lite + weighted Pugh, optional ADR) | `/qg:feature`, `/qg:bug`, `/qg:decide` |
-| **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (paste-ready PR message vs. the ticket's AC), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
+| **`cr`** — code review | `peer-review` (Blocker / Major / Minor, verdict), `pr-review-message` (PR vs. the ticket's AC, inline comments on the exact file and line), `code-reviewer` agent; review standards and severity crosswalk | "review my changes", "review PR 482" |
 | **`sec`** — security | `appsec-review` (OWASP-mapped findings, scanners, threat model, verdict), `secure-coding` knowledge, `security-auditor` agent | "security check on my branch" |
 | **`kb`** — knowledge base | What Claude looks up while coding: `code` (principles, naming, errors, testing, Python / TypeScript / Rust), `ui` (UI rules against AI slop, slop review, `DESIGN.md` template, outside resource map), `design` (architecture, patterns, cloud patterns, Well-Architected, API, DB, performance), `ops` (CI/CD, observability, deps, git, docs, writing style + Vale, templates). `kb:init` copies the rules into a project | Loads by itself when relevant; `kb:init` runs by itself in a repo without the rules |
 | **`guard`** — safety hooks | Blocks destructive commands, force pushes, `--no-verify`, credential reads; secret scan and Conventional Commit lint on `git commit`; no AI attribution in commits or PRs; formatter after edits | Always on once installed |
@@ -82,7 +82,9 @@ manual: type `/qg:feature`, `/qg:bug` or `/qg:decide`.
 
 Every review (`cr:peer-review`, `cr:pr-review-message`, `sec:appsec-review`, `qg:feature`,
 `qg:bug`) rates findings **Blocker / Major / Minor** (+ Question) and ends with **BLOCK / PASS WITH
-NOTES / PASS**. Definitions: `plugins/cr/skills/peer-review/references/severity-levels.md`.
+NOTES / PASS**. On a pull request the same scale reads **Blocker / Should / Nit** (+ FYI)
+and the verdict is **Request changes / Comment / Approve**.
+Definitions: `plugins/cr/skills/peer-review/references/severity-levels.md`.
 
 ## License
 

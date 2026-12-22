@@ -23,7 +23,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Find a bug's cause and fix it | `wyner:wf-debug` | — | `testing.md` in `wyner:kb-code`; `logging-observability.md` in `wyner:kb-ops` |
 | Schema or data migration, API endpoints | `wyner:kb-design` | — | `database.md`, `api-design.md`; `api-security.md` in `wyner:sec-secure-coding` |
 | Review a diff | `wyner:cr-peer-review` | `wyner:code-reviewer` | `code-review-standard.md` in `wyner:cr-peer-review` |
-| Draft a paste-ready PR review message | `wyner:cr-pr-review-message` | — | the ticket's acceptance criteria |
+| Review a PR with inline comments | `wyner:cr-pr-review-message` | — | the ticket's acceptance criteria |
 | Pre-merge verdict | `/wyner:qg-feature`, `/wyner:qg-bug` | runs its own subagent | ISO/IEC 25010, OWASP, CWE checks in `qg` |
 | Security audit, threat model | `wyner:sec-appsec-review` | `wyner:security-auditor` | all of `wyner:sec-secure-coding` |
 | Dependency risk | `wyner:sec-secure-coding` | — | `supply-chain.md`; `dependencies.md` in `wyner:kb-ops` |

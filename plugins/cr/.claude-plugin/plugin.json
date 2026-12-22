@@ -1,8 +1,8 @@
 {
   "name": "cr",
   "displayName": "Code Review",
-  "version": "2.1.0",
-  "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (paste-ready PR message checked against the ticket's acceptance criteria), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
+  "version": "2.2.0",
+  "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (reviews a PR against the ticket's acceptance criteria and comments on the exact file and line, labelled Blocker, Should, Nit or FYI, with an Approve, Comment or Request changes verdict), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
   "author": {
     "name": "wyner (hoangducbach)",
     "url": "https://github.com/hoangducbach"

@@ -6,6 +6,7 @@ review: `wyner:cr-peer-review`, `wyner:cr-pr-review-message`, `wyner:sec-appsec-
 
 ## Contents
 - Severities
+- Labels on a pull request
 - Verdict
 - How to decide
 - Examples per severity
@@ -21,13 +22,33 @@ review: `wyner:cr-peer-review`, `wyner:cr-pr-review-message`, `wyner:sec-appsec-
 
 `Praise` is allowed as a note, never as a severity, and only when it is specific.
 
+## Labels on a pull request
+
+Comments posted on a PR use labels that tell the author what to do. There is no `Question`
+label on a PR, and `FYI` exists only here.
+
+| Label on the PR | Severity | What the author does |
+|---|---|---|
+| **Blocker** | Blocker | Fix it before the merge |
+| **Should** | Major | Fix it in this PR, or reply with the reason not to |
+| **Nit** | Minor | Optional; may ignore it without replying |
+| **FYI** | none | Nothing in this PR: a real problem outside its scope, worth a follow-up issue |
+
+A Question becomes a **Should** that says what breaks if the assumption is wrong and what to
+confirm; if nothing would break, drop it.
+
+`FYI` never changes the verdict. A problem this PR causes or makes worse is never an `FYI`.
+
 ## Verdict
 
-| Verdict | When | GitHub review state |
+On a GitHub PR, `wyner:cr-pr-review-message` uses the review state itself as the verdict. Every other
+review uses the first column.
+
+| Verdict | When | Verdict on a pull request |
 |---|---|---|
-| **BLOCK** | Any Blocker | Request changes |
-| **PASS WITH NOTES** | No Blocker, but a Major, or a Question that could turn out to be a Blocker | Comment |
-| **PASS** | Only Minor findings, or none | Approve |
+| **BLOCK** | Any Blocker | **Request changes** |
+| **PASS WITH NOTES** | No Blocker, but a Major, or a Question that could turn out to be a Blocker | **Comment** |
+| **PASS** | Only Minor findings, or none | **Approve** |
 
 ## How to decide
 

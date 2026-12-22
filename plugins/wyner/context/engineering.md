@@ -51,7 +51,7 @@ surrounding code win over every default here.
 | Find a bug's cause and fix it · add or fix tests · restructure safely | `wyner:wf-debug` · `wyner:wf-test` · `wyner:wf-refactor` |
 | Commit, PR, release (only when asked) | `wyner:wf-ship` |
 | Open PR: review comments, bot findings, merge main, replies | `wyner:wf-pr-followup` |
-| Review a diff · draft a PR review message | `wyner:cr-peer-review` · `wyner:cr-pr-review-message` |
+| Review a diff · review a PR with inline comments | `wyner:cr-peer-review` · `wyner:cr-pr-review-message` |
 | Security review | `wyner:sec-appsec-review` |
 | Install or refresh the coding rules in this project | `wyner:kb-init` |
 | Pre-merge verdict (feature, bug) or pick between options | `/wyner:qg-feature`, `/wyner:qg-bug`, `/wyner:qg-decide` — manual only: suggest the command, the user runs it |

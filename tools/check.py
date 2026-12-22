@@ -9,6 +9,7 @@
    skill or plugin root elsewhere in the marketplace (cross-plugin references).
 4. Files shipped in more than one plugin stay identical.
 5. plugins/wyner matches what tools/build_unified.py builds from the six plugins.
+6. The script tests (tools/test_*.py) pass.
 Exit 1 on any problem.
 """
 from __future__ import annotations
@@ -100,12 +101,20 @@ def check_unified() -> None:
         problems.append("run: python3 tools/build_unified.py")
 
 
+def check_tests() -> None:
+    for test in sorted((ROOT / "tools").glob("test_*.py")):
+        result = subprocess.run([sys.executable, str(test)], capture_output=True, text=True)
+        if result.returncode != 0:
+            problems.append(f"tools/{test.name} failed:\n{result.stderr.strip()}")
+
+
 def main() -> int:
     check_unified()
     check_manifests()
     check_skills()
     check_paths()
     check_shared()
+    check_tests()
     for p in problems:
         print("✗", p)
     print(f"{len(problems)} problem(s)" if problems else "✓ all checks passed")

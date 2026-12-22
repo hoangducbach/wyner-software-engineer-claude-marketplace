@@ -23,7 +23,7 @@ installed: do the phase yourself with the project's conventions and say so.
 | Find a bug's cause and fix it | `wf:debug` | — | `testing.md` in `kb:code`; `logging-observability.md` in `kb:ops` |
 | Schema or data migration, API endpoints | `kb:design` | — | `database.md`, `api-design.md`; `api-security.md` in `sec:secure-coding` |
 | Review a diff | `cr:peer-review` | `cr:code-reviewer` | `code-review-standard.md` in `cr:peer-review` |
-| Draft a paste-ready PR review message | `cr:pr-review-message` | — | the ticket's acceptance criteria |
+| Review a PR with inline comments | `cr:pr-review-message` | — | the ticket's acceptance criteria |
 | Pre-merge verdict | `/qg:feature`, `/qg:bug` | runs its own subagent | ISO/IEC 25010, OWASP, CWE checks in `qg` |
 | Security audit, threat model | `sec:appsec-review` | `sec:security-auditor` | all of `sec:secure-coding` |
 | Dependency risk | `sec:secure-coding` | — | `supply-chain.md`; `dependencies.md` in `kb:ops` |

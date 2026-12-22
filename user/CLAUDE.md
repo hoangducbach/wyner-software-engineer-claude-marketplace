@@ -58,7 +58,7 @@ Pick the skill by the step you are on. Load only the one the step needs.
 | Restructure without changing behavior | `wyner:wf-refactor` |
 | Look up coding, design, UI or ops standards | `wyner:kb-code`, `wyner:kb-design`, `wyner:kb-ui`, `wyner:kb-ops` |
 | Write or check security-sensitive code | `wyner:sec-secure-coding` |
-| Review a diff or draft a PR review | `wyner:cr-peer-review`, `wyner:cr-pr-review-message` |
+| Review a diff, or a PR with inline comments | `wyner:cr-peer-review`, `wyner:cr-pr-review-message` |
 | Security review | `wyner:sec-appsec-review` |
 | Commit, open a PR, release (only when asked) | `wyner:wf-ship` |
 | Carry an open PR to merge | `wyner:wf-pr-followup` |
