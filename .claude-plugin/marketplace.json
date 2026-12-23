@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.12.1"
+    "version": "1.13.0"
   },
   "plugins": [
     {
       "name": "wyner",
       "source": "./plugins/wyner",
       "description": "All six wyner plugins in one, under one prefix: /wyner:qg-feature, wyner:wf-plan, wyner:wf-debug, wyner:kb-code, wyner:cr-peer-review, wyner:sec-appsec-review and the rest, plus the guard hooks and the session banner. Install this or the separate plugins (wf, qg, cr, sec, kb, guard), not both.",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "category": "development",
       "keywords": [
         "all-in-one",
@@ -42,7 +42,7 @@
       "name": "qg",
       "source": "./plugins/qg",
       "description": "/qg:feature, /qg:bug, /qg:decide. Pre-merge verdict (PASS, PASS WITH NOTES, BLOCK) on fixed scales with every check mapped to ISO/IEC 25010, OWASP and CWE, or one decision among 2-4 options by ATAM-lite and weighted Pugh. Advisory only.",
-      "version": "2.1.0",
+      "version": "3.0.0",
       "category": "development",
       "keywords": [
         "quality-gate",

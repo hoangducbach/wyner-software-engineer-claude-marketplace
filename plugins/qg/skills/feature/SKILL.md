@@ -3,10 +3,10 @@ name: feature
 description: Quality Gate for a feature before merge. Grades the current diff on fixed checks (Functional, Security, Reliability, Performance, Operability, Maintainability), each with a fixed severity and mapped to ISO/IEC 25010, OWASP and CWE, and returns PASS, PASS WITH NOTES or BLOCK. Advisory only, it never edits code.
 argument-hint: "[quick|standard|strict] [+S -P \"reason\"] [--base REF] [--yes]"
 disable-model-invocation: true
-allowed-tools: Read Grep Glob Agent AskUserQuestion Bash(git diff *) Bash(git log *) Bash(git status *) Bash(git merge-base *) Bash(git rev-parse *)
+allowed-tools: Read Grep Glob Agent AskUserQuestion Bash(git diff *) Bash(git log *) Bash(git status *) Bash(git merge-base *) Bash(git rev-parse *) Bash(gh issue view *) Bash(gh pr view *)
 metadata:
   author: wyner
-  version: 2.0.0
+  version: 3.0.0
 ---
 
 # Quality Gate — Feature (`/qg:feature`)

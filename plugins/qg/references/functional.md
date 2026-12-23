@@ -22,6 +22,9 @@ Severity is fixed. Grade a check only when its *Applies when* matches the diff.
 | F10 | Tests are meaningful and none were weakened | Test files changed | No deleted assertions, new skips, loosened expectations, or snapshot rewrites hiding a change | ISO MA-Testability | Blocker |
 | F11 | Other callers of changed code still behave correctly | A function, method, component or query changed signature or behavior | Grep callers; check each still passes valid arguments and handles the new result | CWE-628; ISO FS-Correctness | Major |
 | F12 | User-visible states defined: loading, empty, error, success | UI or user-facing message changed | Each state has explicit rendering and copy | ISO IC-Operability (Interaction capability) | Minor |
+| F13 | Result stays correct when another party changes state during a wait | Keys, money or permissions, and the code waits for a user or an external call between reading state and acting on it | List what is read before the wait (nonce, balance, role, key status). For each, ask what another holder of the key, session or account can do during the wait. The final step must re-check it or be rejected by the other side | CWE-367; CWE-362 | Blocker |
+| F14 | Test doubles enforce the real system's constraints | A test replaces an external system the change depends on with a fake, mock or stub | Name the constraints the code relies on (nonce, order, quota, uniqueness, expiry). The double must reject a call that breaks them. Real behavior unknown → ❓ | ISO/IEC/IEEE 29119-4; ISO MA-Testability | Major |
+| F15 | Resumed work is the work the user just asked for | Unfinished work is stored and later resumed, retried or replayed | The stored record names its action and target, and the resume path compares both with the current request before running | CWE-841; ISO FS-Correctness | Major |
 
 ## Bug fix
 
@@ -40,4 +43,6 @@ Graded only in `/qg:bug`, at every level and every severity.
 
 - F1–F3 are N/A when no acceptance criteria exist (bug mode without AC, or a refactor).
 - A missing test is graded once: under F2 (feature) or B4 (bug), not also under F10.
+- F8 covers this code racing with itself (double submit, two workers). F13 covers someone else acting while this code waits.
+- A test that passes only because its double is too lenient goes under F14, not F2 or F10.
 - Sources: ISO/IEC 25010:2023; ISO/IEC/IEEE 29119-4:2021 (test techniques); IEEE 1044-2009; MITRE CWE 4.x; SemVer 2.0.0.

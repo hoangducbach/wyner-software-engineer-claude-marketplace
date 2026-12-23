@@ -20,6 +20,8 @@ If invoked from `/qg:bug` then `MODE=bug`, otherwise `MODE=feature`.
 
 Never re-read the diff. Open files outside the diff only to settle a specific check, and keep total extra reads ≤ `max_extra_reads[level]`.
 
+**strict, when the diff handles keys, money or permissions:** open the source of each library function the diff calls to sign, send, pay or grant (installed package or vendored code), before other extra reads. Look for what it reads or fixes before it waits. It counts toward the budget. Source not available or budget spent → the check that depends on it is ❓.
+
 ---
 
 ## Step 1 — Classify (decide silently; the result goes only in the output's Class row)
@@ -99,6 +101,7 @@ Each reference lists checks with **ID**, **applies-when**, **how to verify**, **
 
 Accuracy rules:
 - ❌ only when a concrete violation is visible in code. No speculation.
+- A suspicion you cannot settle is ❓, never dropped and never ✅. For F13, F14 and F15 the ❓ names the scenario: who does what, at which moment, and the wrong result.
 - ✅ for a Blocker only when the correct implementation is visible (e.g. the permission check line). Not visible → ❓, never ✅.
 - Unchanged code outside the diff is not graded, unless the diff calls into it and a check depends on its behavior.
 - A check whose evidence lies outside the diff (route registration, auth middleware, client timeouts) is ✅ when an `assumed_controls` entry in config covers it: cite the entry as Evidence. No entry covers it → ❓.
@@ -109,10 +112,10 @@ Accuracy rules:
 ## Step 4 — Verdict (fixed rules)
 
 1. ≥ 1 ❌ at **Blocker** → **BLOCK**
-2. Any ❌ at **Major**, or ❓ on a **Blocker** check → **PASS WITH NOTES**
+2. Any ❌ at **Major**, ❓ on a **Blocker** check, or ❓ on **F14** at strict → **PASS WITH NOTES**
 3. Otherwise → **PASS**
 
-❌ Minor and ❓ on Major/Minor checks do not change the verdict; they are listed only.
+❌ Minor and every other ❓ on Major/Minor checks do not change the verdict; they are listed only.
 
 ---
 
@@ -151,5 +154,5 @@ Output rules:
 - Passed has one column per graded group: ✅ / graded checks.
 - No ❌ and no ❓ → keep the `### Findings` heading and write "No issues found within graded scope." under it.
 - Before merge appears only when there is at least one ❌ at Blocker or Major. Otherwise omit the whole section; never write "none".
-- Each cell ≤ 15 words. No prose paragraphs. Never echo the diff.
+- Each cell ≤ 15 words, except the ❓ scenario of F13, F14 and F15: ≤ 35 words, in the Fix column. No prose paragraphs. Never echo the diff.
 - Language per `lang` in config.
