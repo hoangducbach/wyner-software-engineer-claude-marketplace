@@ -78,7 +78,7 @@ class Comments(unittest.TestCase):
 class Summary(unittest.TestCase):
     def test_counts_every_label(self):
         body = build(review(finding(), finding("Should"), finding("Should"), finding("FYI")), PR, FILES)["body"]
-        self.assertIn("Blocker: 1 · Should: 2 · Nit: 0 · FYI: 1", body)
+        self.assertIn("\n\n**Issue counts by severity**\nBlocker: 1\nShould: 2\nNit: 0\nFYI: 1\n\n", body)
 
     def test_verdict_is_the_github_review_state(self):
         cases = [
@@ -89,12 +89,12 @@ class Summary(unittest.TestCase):
         ]
         for findings, verdict, event in cases:
             payload = build(review(*findings), PR, FILES)
-            self.assertTrue(payload["body"].startswith(f"### Review: {verdict}\n"), payload["body"])
+            self.assertTrue(payload["body"].startswith(f"### Verdict: {verdict}\n"), payload["body"])
             self.assertEqual(payload["event"], event)
 
     def test_own_pr_is_sent_as_a_comment(self):
         payload = build(review(finding()), PR, FILES, viewer="ann")
-        self.assertTrue(payload["body"].startswith("### Review: Request changes\n"))
+        self.assertTrue(payload["body"].startswith("### Verdict: Request changes\n"))
         self.assertEqual(payload["event"], "COMMENT")
 
 

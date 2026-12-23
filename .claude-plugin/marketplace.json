@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Wyner's senior software engineering plugins: workflow, quality gate, code review, security, knowledge base and guard hooks.",
-    "version": "1.12.0"
+    "version": "1.12.1"
   },
   "plugins": [
     {
       "name": "wyner",
       "source": "./plugins/wyner",
       "description": "All six wyner plugins in one, under one prefix: /wyner:qg-feature, wyner:wf-plan, wyner:wf-debug, wyner:kb-code, wyner:cr-peer-review, wyner:sec-appsec-review and the rest, plus the guard hooks and the session banner. Install this or the separate plugins (wf, qg, cr, sec, kb, guard), not both.",
-      "version": "1.9.0",
+      "version": "1.9.1",
       "category": "development",
       "keywords": [
         "all-in-one",
@@ -57,7 +57,7 @@
       "name": "cr",
       "source": "./plugins/cr",
       "description": "Senior code review: cr:peer-review (Blocker/Major/Minor findings with file:line and a BLOCK / PASS WITH NOTES / PASS verdict), cr:pr-review-message (reviews a PR against the ticket's acceptance criteria and comments on the exact file and line, labelled Blocker, Should, Nit or FYI, with an Approve, Comment or Request changes verdict), and an independent read-only cr:code-reviewer agent. One severity scale shared with sec and qg.",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "category": "development",
       "keywords": [
         "code-review",

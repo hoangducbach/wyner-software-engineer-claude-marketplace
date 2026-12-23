@@ -4,7 +4,7 @@ description: Reviews a GitHub pull request against the ticket's acceptance crite
 compatibility: Claude Code with the wyner cr plugin and the GitHub CLI (gh). Uses the kb and sec plugins when installed. Needs git and python3. Never edits the code under review.
 metadata:
   author: wyner
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # Review a PR, line by line

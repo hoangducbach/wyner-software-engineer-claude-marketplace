@@ -124,8 +124,8 @@ def build(review: dict, pr: dict, files: dict[str, str | None], viewer: str = ""
 
     state = verdict(findings)
     event = "COMMENT" if viewer == pr["author"]["login"] else EVENTS[state]
-    counts = " · ".join(f"{label}: {sum(f['label'] == label for f in findings)}" for label in LABELS)
-    parts = [f"### Review: {state}\n{counts}", review["summary"].strip(),
+    counts = "\n".join(f"{label}: {sum(f['label'] == label for f in findings)}" for label in LABELS)
+    parts = [f"### Verdict: {state}", f"**Issue counts by severity**\n{counts}", review["summary"].strip(),
              f"**Verified:** {review['verified'].strip()}"]
     if elsewhere:
         blob_url = pr["url"].split("/pull/")[0] + f"/blob/{head}"
